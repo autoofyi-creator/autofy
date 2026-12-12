@@ -538,4 +538,25 @@ details[open]>summary::after{transform:rotate(45deg)}
 @media (min-width:760px){.ads__cta .btn{width:auto}.ads__ring{width:92px;height:92px}.ads__frame{border-radius:32px}}
 @media (prefers-reduced-motion:reduce){.ads__ring{animation:none}}
 .pbanner{width:100%;height:auto;border-radius:20px;box-shadow:0 24px 48px -28px rgba(0,60,160,.5)}@media(min-width:1040px){.pbanner{border-radius:28px}}
-.hero__facts{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:26px}.hero__facts li{padding:8px 14px;border-radius:999px;background:var(--grey);color:#424245;font-size:15px}.hero__facts b{color:var(--ink);font-weight:650}
+
+/* ---- experience band ---- */
+.exp{padding:44px 0;background:var(--grey)}
+.exp__in{display:grid;gap:28px;align-items:center;justify-items:start}
+.exp__num{position:relative;width:148px;height:148px;flex:none}
+.exp__num svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.exp__bg{fill:none;stroke:#e1e1e6;stroke-width:6}
+.exp__arc{fill:none;stroke:url(#expg);stroke-width:6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1) .15s}
+.exp__num.in .exp__arc{stroke-dashoffset:0}
+.js .exp__num:not(.in) .exp__arc{stroke-dashoffset:1}
+.exp__big{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.exp__big b{font-size:68px;font-weight:800;letter-spacing:-.05em;color:var(--ink);font-variant-numeric:tabular-nums}
+.exp__big small{margin-top:2px;font-size:15px;font-weight:600;color:var(--mute);letter-spacing:.02em}
+.exp__txt h2{font-size:clamp(26px,6.2vw,38px);line-height:1.1;letter-spacing:-.03em;font-weight:750;max-width:18em}
+.exp__txt p{margin-top:12px;color:#424245;max-width:34em}
+.exp__ticks{display:flex;gap:8px;margin-top:22px}
+.exp__ticks li{flex:0 0 auto;width:30px;height:8px;border-radius:8px;background:#d9d9de;transition:background .4s,transform .4s}
+.exp__txt.in .exp__ticks li{background:var(--blue);transition-delay:calc(var(--i)*120ms + .3s)}
+.js .exp__txt:not(.in) .exp__ticks li{background:#d9d9de}
+@media (min-width:760px){.exp{padding:64px 0}.exp__in{grid-template-columns:auto 1fr;gap:56px}.exp__num{width:190px;height:190px}.exp__big b{font-size:88px}.exp__ticks li{width:38px}}
+@media (min-width:1040px){.exp__num:hover .exp__arc{stroke-width:8;transition:stroke-width .3s}}
+@media (prefers-reduced-motion:reduce){.exp__arc,.exp__ticks li{transition:none!important}}
