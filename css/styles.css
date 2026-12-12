@@ -538,3 +538,4 @@ details[open]>summary::after{transform:rotate(45deg)}
 @media (min-width:760px){.ads__cta .btn{width:auto}.ads__ring{width:92px;height:92px}.ads__frame{border-radius:32px}}
 @media (prefers-reduced-motion:reduce){.ads__ring{animation:none}}
 .pbanner{width:100%;height:auto;border-radius:20px;box-shadow:0 24px 48px -28px rgba(0,60,160,.5)}@media(min-width:1040px){.pbanner{border-radius:28px}}
+.hero__facts{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:26px}.hero__facts li{padding:8px 14px;border-radius:999px;background:var(--grey);color:#424245;font-size:15px}.hero__facts b{color:var(--ink);font-weight:650}
