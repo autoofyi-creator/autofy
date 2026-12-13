@@ -763,3 +763,7 @@ details[open]>summary::after{transform:rotate(45deg)}
 .ind__ic{background:#eaf2ff;color:#0071e3}
 @media(hover:hover){.ind__card:hover{box-shadow:0 0 0 1px rgba(0,113,227,.4),0 22px 44px -24px rgba(0,113,227,.45)}.ind__card:hover .ind__ic{background:#0a84ff;color:#fff}}
 .ind__img{background:#0a0a0c}
+.snd{position:fixed;left:14px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:60;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid rgba(0,0,0,.1);background:rgba(255,255,255,.94);color:#1d1d1f;cursor:pointer;box-shadow:0 6px 18px -8px rgba(0,0,0,.35);transition:transform .2s}
+.snd:active{transform:scale(.92)}
+.snd[aria-pressed="false"]{color:#86868b}
+@media(min-width:1040px){.snd{bottom:22px;left:22px}}
