@@ -720,3 +720,22 @@ details[open]>summary::after{transform:rotate(45deg)}
 .bar__cta{transition:transform .25s}@media(hover:hover){.bar__cta:hover{transform:translateY(-1px)}}
 .dock a:active{transform:scale(.95)}
 @media(prefers-reduced-motion:reduce){.js .hero__text>*{animation:none}.svc,.svc h3 a::after{transition:none}.js .ind__card.reveal:not(.in) .ind__ic path{stroke-dashoffset:0}}
+
+/* Industries on black */
+.ind.section--dark{background:#000;color:#f5f5f7;position:relative;overflow:hidden}
+.ind.section--dark::before{content:"";position:absolute;left:50%;top:-180px;width:900px;height:520px;margin-left:-450px;background:radial-gradient(closest-side,rgba(10,132,255,.28),transparent 75%);pointer-events:none}
+.ind.section--dark .container{position:relative}
+.ind.section--dark h2{color:#fff}
+.ind.section--dark .ind__head p,.ind.section--dark .ind__more{color:#a1a1a6}
+.ind.section--dark .ind__more a{color:#2997ff}
+.ind.section--dark .ind__card{background:#0e0e10;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.ind.section--dark .ind__card h3{color:#fff}
+.ind.section--dark .ind__card ul{color:#a1a1a6}
+.ind.section--dark .ind__ic{background:rgba(255,255,255,.08);color:#2997ff}
+.ind.section--dark .ind__card li::before{background:#48484a}
+.ind.section--dark .ind__card::after{background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(41,151,255,.22),transparent 65%)}
+@media(hover:hover){.ind.section--dark .ind__card:hover{box-shadow:0 0 0 1px rgba(41,151,255,.55),0 22px 50px -24px rgba(10,132,255,.55)}.ind.section--dark .ind__card:hover .ind__ic{background:#0a84ff;color:#fff}}
+@keyframes indglow{to{transform:translateX(60px) scale(1.12)}}
+.ind.section--dark::before{animation:indglow 9s ease-in-out infinite alternate}
+.ind.is-off::before{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.ind.section--dark::before{animation:none}}
