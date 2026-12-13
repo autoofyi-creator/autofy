@@ -702,3 +702,21 @@ details[open]>summary::after{transform:rotate(45deg)}
 @media(min-width:640px){.ind__grid{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1040px){.ind__grid{grid-template-columns:repeat(4,1fr);gap:16px}}
 @media(prefers-reduced-motion:reduce){.ind__card,.ind__ic,.ind__card::before{transition:none}}
+
+/* More motion, still cheap: spotlight, draw-in icons, row hover, hero entrance */
+.ind__card::after,.ent__card::after,.card::after,.svc::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(10,132,255,.13),transparent 65%)}
+.svc{position:relative}
+.ent__card,.card{position:relative}
+@media(hover:hover){.ind__card:hover::after,.ent__card:hover::after,.card:hover::after,.svc:hover::after{opacity:1}}
+.ind__ic path{stroke-dasharray:1;stroke-dashoffset:0}
+.js .ind__card.reveal:not(.in) .ind__ic path{stroke-dashoffset:1}
+.js .ind__card.reveal.in .ind__ic path{transition:stroke-dashoffset 1.1s cubic-bezier(.4,.1,.2,1) .25s}
+.svc h3 a::after{content:"\2192";display:inline-block;margin-left:.35em;opacity:0;transform:translateX(-10px);transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){.svc{transition:padding-left .35s cubic-bezier(.2,.7,.2,1)}.svc:hover{padding-left:14px}.svc:hover h3 a::after{opacity:1;transform:none;color:var(--blue-text)}}
+.btn:active{transform:scale(.97)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.js .hero__text>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.js .hero__text>*:nth-child(2){animation-delay:.1s}.js .hero__text>*:nth-child(3){animation-delay:.2s}.js .hero__text>*:nth-child(4){animation-delay:.3s}
+.bar__cta{transition:transform .25s}@media(hover:hover){.bar__cta:hover{transform:translateY(-1px)}}
+.dock a:active{transform:scale(.95)}
+@media(prefers-reduced-motion:reduce){.js .hero__text>*{animation:none}.svc,.svc h3 a::after{transition:none}.js .ind__card.reveal:not(.in) .ind__ic path{stroke-dashoffset:0}}
