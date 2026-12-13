@@ -618,3 +618,22 @@ details[open]>summary::after{transform:rotate(45deg)}
 .stage ~ figcaption{margin-top:14px}
 [data-anim].is-off .stage__glow,[data-anim].is-off .chip{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.stage__glow,.chip,.stage .shots img{animation:none!important}}
+
+/* App posters */
+.poster{position:relative;overflow:hidden;isolation:isolate;height:clamp(300px,86vw,380px);display:flex;justify-content:center;align-items:flex-end;padding-top:56px}
+.poster--salon{background:radial-gradient(120% 90% at 50% 0%,#f6d9c4 0,#e8b9a0 38%,#8a4b44 100%)}
+.poster--stock{background:radial-gradient(120% 90% at 50% 0%,#1fa97a 0,#0b5d4b 45%,#04121a 100%)}
+.poster--billket{height:auto;padding:0;background:#1d5fe0}
+.poster--billket img{width:100%;height:auto;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.poster__tag{position:absolute;top:18px;left:20px;z-index:4;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.92);color:#1d1d1f;font-size:12px;font-weight:700;letter-spacing:.01em}
+.poster::before{content:"";position:absolute;width:70%;aspect-ratio:1;left:15%;top:-8%;border-radius:50%;background:rgba(255,255,255,.28);filter:none;z-index:-1;opacity:.55}
+.poster--billket::before{display:none}
+.poster__ph{display:flex;justify-content:center;align-items:flex-end;width:100%;padding:0 4%}
+.poster__ph img{width:34%;flex:none;height:auto;aspect-ratio:480/1040;object-fit:cover;object-position:top;border:5px solid #17171a;border-bottom:0;border-radius:24px 24px 0 0;background:#000;box-shadow:0 -6px 40px rgba(0,0,0,.28);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.poster__ph img:nth-child(1){transform:rotate(-6deg) translateY(22px);margin-right:-6%;z-index:1}
+.poster__ph img:nth-child(2){width:38%;z-index:3;transform:translateY(0)}
+.poster__ph img:nth-child(3){transform:rotate(6deg) translateY(22px);margin-left:-6%;z-index:2}
+@media(hover:hover){.card:hover .poster__ph img:nth-child(1){transform:rotate(-9deg) translate(-8px,6px)}.card:hover .poster__ph img:nth-child(2){transform:translateY(-12px)}.card:hover .poster__ph img:nth-child(3){transform:rotate(9deg) translate(8px,6px)}.card:hover .poster--billket img{transform:scale(1.04)}}
+@media(min-width:760px){.poster{height:420px}.poster--billket{height:auto}}
+@media(min-width:1040px){.work__grid .card--wide .poster{flex:0 0 54%;height:auto;min-height:440px;align-self:stretch}.poster__ph img{width:30%}.poster__ph img:nth-child(2){width:34%}}
+@media(prefers-reduced-motion:reduce){.poster__ph img,.poster--billket img{transition:none}}
