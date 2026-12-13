@@ -656,3 +656,28 @@ details[open]>summary::after{transform:rotate(45deg)}
 .poster--stock .poster__ph img:nth-child(3){display:none}
 @media(hover:hover){.card:hover .poster--stock .poster__ph img:nth-child(1){transform:rotateY(6deg) translateY(14px)}.card:hover .poster--stock .poster__ph img:nth-child(2){transform:rotateY(-6deg) translateY(36px)}}
 @media(min-width:1040px){.poster--stock .poster__ph img,.poster--stock .poster__ph img:nth-child(2){width:38%}.poster--salon .poster__ph img:nth-child(2){width:36%}.poster--salon .poster__ph img:nth-child(1),.poster--salon .poster__ph img:nth-child(3){width:25%}}
+
+/* Hero infographic: services orbit (SVG, transform/opacity/dash only) */
+.hero__orb{max-width:540px;width:100%;margin-inline:auto}
+.orb{display:block;width:100%;height:auto;overflow:visible;font-family:inherit}
+.orb__ring{fill:none;stroke:#d2d2d7;stroke-width:1.2;stroke-dasharray:2 7;stroke-linecap:round;animation:orbspin 60s linear infinite;transform-origin:260px 260px}
+.orb__ring--in{stroke:#e5e5ea;stroke-dasharray:1 6;animation-direction:reverse}
+@keyframes orbspin{to{transform:rotate(360deg)}}
+.orb__sp{stroke:#0a84ff;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.85}
+.js .orb__sp{animation:orbdraw .9s cubic-bezier(.3,.7,.2,1) var(--d) forwards}
+@keyframes orbdraw{to{stroke-dashoffset:0}}
+.orb__pulse{fill:none;stroke:#0a84ff;stroke-width:1.5;transform-origin:260px 260px;animation:orbp 3.6s ease-out infinite;opacity:0}
+.orb__pulse--2{animation-delay:1.8s}
+@keyframes orbp{0%{transform:scale(1);opacity:.5}100%{transform:scale(2.3);opacity:0}}
+.orb__dot{fill:#0a84ff}
+.orb__n{cursor:pointer;outline:none}
+.js .orb__n{opacity:0;animation:orbin .6s cubic-bezier(.2,.8,.2,1) var(--d) forwards}
+@keyframes orbin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.orb__c{fill:#fff;stroke:#d2d2d7;stroke-width:1.4;transition:stroke .25s,fill .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.orb__i{fill:none;stroke:#1d1d1f;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s}
+.orb__no{font-size:10.5px;font-weight:700;fill:#86868b;letter-spacing:.08em}
+.orb__t{font-size:14.5px;font-weight:600;fill:#1d1d1f;paint-order:stroke;stroke:#fff;stroke-width:4px}
+@media(hover:hover){.orb__n:hover .orb__c,.orb__n:focus-visible .orb__c{fill:#0a84ff;stroke:#0a84ff;transform:scale(1.12)}.orb__n:hover .orb__i,.orb__n:focus-visible .orb__i{stroke:#fff}}
+@media(max-width:520px){.orb__t{font-size:17px}.orb__no{display:none}}
+[data-anim].is-off .orb__ring,[data-anim].is-off .orb__pulse{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.orb__ring,.orb__pulse,.orb__dot{animation:none}.orb__dot{display:none}.js .orb__sp{animation:none;stroke-dashoffset:0}.js .orb__n{animation:none;opacity:1}}
