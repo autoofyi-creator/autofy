@@ -1,0 +1,34 @@
+/* Blog styles (own file so it is never stuck behind a cached styles.css) */
+.bl__narrow{max-width:760px}
+.bl__head{padding:56px 0 8px}
+.bl__head h1{font-size:clamp(32px,7.6vw,54px);line-height:1.06;letter-spacing:-.035em;font-weight:800;margin-top:6px}
+.bl__lede{margin-top:16px;font-size:clamp(18px,4.4vw,21px);color:#424245}
+.bl__by,.bl__meta{font-size:14px;color:#6e6e73}
+.bl__meta{font-weight:600;letter-spacing:.02em;text-transform:uppercase;font-size:12px;color:#0071e3}
+.bl__by{margin-top:16px}
+.bl__toc{margin:28px 0 8px;padding:18px 20px;background:#f5f5f7;border-radius:16px;display:grid;gap:8px;font-size:15px}
+.bl__toc a{color:#1d1d1f;text-decoration:none}.bl__toc a:hover{color:#0071e3}
+.bl__body{padding:12px 0 8px;font-size:18px;line-height:1.7;color:#1d1d1f}
+.bl__body h2{font-size:clamp(25px,5.6vw,32px);letter-spacing:-.03em;line-height:1.15;margin:2.1em 0 .5em;scroll-margin-top:84px}
+.bl__body h3{font-size:21px;letter-spacing:-.02em;margin:1.7em 0 .4em;scroll-margin-top:84px}
+.bl__body p,.bl__body ul,.bl__body ol{margin:0 0 1.1em}
+.bl__body ul,.bl__body ol{padding-left:1.3em}.bl__body li{margin:.35em 0}
+.bl__body a{color:#0071e3;text-underline-offset:3px}
+.bl__body blockquote{margin:1.4em 0;padding:4px 0 4px 18px;border-left:3px solid #0071e3;color:#424245}
+.bl__body code{background:#f5f5f7;padding:2px 6px;border-radius:6px;font-size:.9em}
+.bl__body img{max-width:100%;height:auto;border-radius:14px;display:block}
+.bl__body hr{border:0;border-top:1px solid #d2d2d7;margin:2em 0}
+.bl__cta{margin:44px 0 56px;padding:28px 24px;border-radius:22px;background:#000;color:#fff}
+.bl__cta h2{font-size:clamp(22px,5vw,28px);letter-spacing:-.03em;line-height:1.15}
+.bl__cta p{margin:10px 0 20px;color:#a1a1a6}
+.bl__h{font-size:clamp(24px,5vw,32px);letter-spacing:-.03em;margin-bottom:20px}
+.bl__grid{display:grid;gap:16px}
+.bl__card{display:flex;flex-direction:column;gap:10px;padding:24px;background:#fff;border:1px solid #e8e8ed;border-radius:20px;color:inherit;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.bl__card h2{font-size:21px;line-height:1.2;letter-spacing:-.02em}
+.bl__card p{color:#515154;font-size:16px;line-height:1.5}
+.bl__more{margin-top:auto;color:#0071e3;font-weight:600;font-size:15px}
+.bl__more::after{content:" \2192"}
+@media (hover:hover){.bl__card:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(0,0,0,.09)}}
+@media (min-width:760px){.bl__grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1040px){.bl__grid{grid-template-columns:repeat(3,1fr)}.bl__cta{padding:40px}}
+@media (prefers-reduced-motion:reduce){.bl__card{transition:none}}
