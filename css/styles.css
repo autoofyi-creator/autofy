@@ -637,3 +637,22 @@ details[open]>summary::after{transform:rotate(45deg)}
 @media(min-width:760px){.poster{height:420px}.poster--billket{height:auto}}
 @media(min-width:1040px){.work__grid .card--wide .poster{flex:0 0 54%;height:auto;min-height:440px;align-self:stretch}.poster__ph img{width:30%}.poster__ph img:nth-child(2){width:34%}}
 @media(prefers-reduced-motion:reduce){.poster__ph img,.poster--billket img{transition:none}}
+
+/* Poster redesign: luxe salon, perspective stock dashboard */
+.poster--salon{background:radial-gradient(70% 60% at 50% 38%,rgba(214,170,107,.38),transparent 70%),linear-gradient(180deg,#1a1512,#0b0908);padding-top:60px}
+.poster--salon::before{display:block;width:120%;left:-10%;top:auto;bottom:-30%;aspect-ratio:2/1;border-radius:50%;background:none;border:1px solid rgba(214,170,107,.35);box-shadow:0 0 0 28px rgba(214,170,107,.06),0 0 0 56px rgba(214,170,107,.04);opacity:1}
+.poster--salon .poster__tag{background:linear-gradient(135deg,#e9cf9f,#c79a55);color:#1a1512}
+.poster--salon .poster__ph img{border-color:#2a2420;border-radius:26px 26px 0 0;box-shadow:0 0 0 1px rgba(214,170,107,.35),0 -10px 50px rgba(214,170,107,.18)}
+.poster--salon .poster__ph img:nth-child(1){width:27%;transform:translateY(46px) scale(.96);margin-right:-3%;filter:brightness(.7)}
+.poster--salon .poster__ph img:nth-child(2){width:40%;transform:translateY(14px)}
+.poster--salon .poster__ph img:nth-child(3){width:27%;transform:translateY(46px) scale(.96);margin-left:-3%;filter:brightness(.7)}
+@media(hover:hover){.card:hover .poster--salon .poster__ph img:nth-child(1){transform:translate(-10px,34px)}.card:hover .poster--salon .poster__ph img:nth-child(2){transform:translateY(-4px)}.card:hover .poster--salon .poster__ph img:nth-child(3){transform:translate(10px,34px)}}
+.poster--stock{background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/100% 34px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/34px 100%,radial-gradient(80% 70% at 70% 0%,#2563eb,#0b1020 70%);perspective:1100px}
+.poster--stock::before{display:none}
+.poster--stock .poster__ph{justify-content:center;gap:4%;transform:rotateX(0)}
+.poster--stock .poster__ph img{width:36%;border-radius:26px 26px 0 0;border-color:#0b0b0d}
+.poster--stock .poster__ph img:nth-child(1){transform:rotateY(14deg) rotateZ(2deg) translateY(30px);margin:0}
+.poster--stock .poster__ph img:nth-child(2){transform:rotateY(-14deg) rotateZ(-2deg) translateY(58px);margin:0;width:36%}
+.poster--stock .poster__ph img:nth-child(3){display:none}
+@media(hover:hover){.card:hover .poster--stock .poster__ph img:nth-child(1){transform:rotateY(6deg) translateY(14px)}.card:hover .poster--stock .poster__ph img:nth-child(2){transform:rotateY(-6deg) translateY(36px)}}
+@media(min-width:1040px){.poster--stock .poster__ph img,.poster--stock .poster__ph img:nth-child(2){width:38%}.poster--salon .poster__ph img:nth-child(2){width:36%}.poster--salon .poster__ph img:nth-child(1),.poster--salon .poster__ph img:nth-child(3){width:25%}}

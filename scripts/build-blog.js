@@ -84,7 +84,7 @@ function page({ title, desc, path: p, og, type, ld, main }) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/styles.css">
-<link rel="stylesheet" href="/css/blog.css?v=2">
+<link rel="stylesheet" href="/css/blog.css?v=3">
 <script>document.documentElement.classList.add('js')</script>
 ${ld.map(jsonld).join('\n')}
 </head>
@@ -104,7 +104,7 @@ const posts = fs.readdirSync(SRC).filter(f => f.endsWith('.md') && !f.startsWith
   .sort((a, b) => b.meta.date.localeCompare(a.meta.date));
 
 // remove stale generated pages
-for (const f of fs.readdirSync(OUT)) if (f.endsWith('.html') && f !== 'index.html' && !posts.find(p => p.slug + '.html' === f)) fs.unlinkSync(path.join(OUT, f));
+for (const f of fs.readdirSync(OUT)) if (f.endsWith('.html') && f !== 'index.html' && f !== 'write.html' && !posts.find(p => p.slug + '.html' === f)) fs.unlinkSync(path.join(OUT, f));
 
 const crumbs = items => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x[0], item: SITE + x[1] })) });
 const org = { '@type': 'Organization', name: 'Autofy', url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/assets/favicon.svg' } };
@@ -138,7 +138,8 @@ ${related.length ? `<section class="psec psec--grey"><div class="container"><h2 
 const idx = `<section class="phero"><div class="container"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><i aria-hidden="true">/</i><span aria-current="page">Blog</span></nav>
 <h1>Web development and SEO guides from Autofy</h1>
 <p class="phero__lede">Plain-English advice on websites, apps, AI and getting found on Google, written by the team that builds them in India for clients around the world.</p></div></section>
-<section class="psec"><div class="container">${posts.length ? `<div class="bl__grid">${posts.map(card).join('')}</div>` : '<p>First articles coming soon.</p>'}</div></section>`;
+<section class="psec"><div class="container">${posts.length ? `<div class="bl__grid">${posts.map(card).join('')}</div>` : '<p>First articles coming soon.</p>'}</div></section>
+<section class="psec psec--grey"><div class="container bl__narrow"><h2 class="bl__h">Have something to share?</h2><p>Anyone can write for the Autofy blog. Send your article and, if it helps readers, we will publish it with your name.</p><p style="margin-top:18px"><a class="btn" href="/blog/write">Write a post</a></p></div></section>`;
 fs.writeFileSync(path.join(OUT, 'index.html'), page({
   title: 'Blog: Web Development, SEO and App Guides | Autofy', path: '/blog', og: SITE + '/assets/og.png', type: 'website', main: idx,
   desc: 'Practical guides on website development, SEO, mobile apps and AI for businesses in India and abroad, from the Autofy team in Tripura.',
@@ -146,6 +147,36 @@ fs.writeFileSync(path.join(OUT, 'index.html'), page({
     blogPost: posts.map(p => ({ '@type': 'BlogPosting', headline: p.meta.title, url: SITE + '/blog/' + p.slug, datePublished: p.meta.date }))},
     crumbs([['Home', '/'], ['Blog', '/blog']])]
 }));
+
+
+// "Write for us" page (submissions are emailed for review, never auto-published)
+const form = `<section class="phero"><div class="container"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><i aria-hidden="true">/</i><a href="/blog">Blog</a><i aria-hidden="true">/</i><span aria-current="page">Write for us</span></nav>
+<h1>Write a post for the Autofy blog</h1>
+<p class="phero__lede">Anyone can send an article about websites, apps, AI, SEO or running a business online. We read every submission and publish the helpful ones with your name on them.</p></div></section>
+<section class="psec"><div class="container bl__narrow">
+<form class="wf" id="wf" novalidate>
+<label>Your name<input name="name" required maxlength="100" autocomplete="name"></label>
+<label>Your email <small>(not published)</small><input name="email" type="email" required maxlength="150" autocomplete="email"></label>
+<label>Article title<input name="title" required maxlength="140"></label>
+<label>Short summary <small>(shown on Google, 30 to 160 characters)</small><input name="summary" required maxlength="200"></label>
+<label>Topic tags <small>(comma separated, optional)</small><input name="tags" maxlength="80" placeholder="SEO, Web development"></label>
+<label>Your article <small>(at least 150 words; use ## for headings and - for lists)</small><textarea name="body" required rows="14" maxlength="20000"></textarea></label>
+<input class="wf__hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="wf__rules">By sending, you confirm the article is your own work and you allow us to publish it. We may edit for clarity, and we do not publish ads, spam or more than 5 links.</p>
+<button class="btn btn--lg" type="submit">Send for review</button>
+<p class="wf__msg" id="wfMsg" role="status" aria-live="polite"></p>
+</form></div></section>
+<script>
+document.getElementById('wf').addEventListener('submit',async function(e){e.preventDefault();var f=this,m=document.getElementById('wfMsg'),b=f.querySelector('button');
+if(!f.reportValidity())return;b.disabled=true;m.textContent='Sending...';m.className='wf__msg';
+try{var r=await fetch('/api/blog-submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});var j=await r.json().catch(function(){return{}});
+if(r.ok&&j.ok){f.reset();m.textContent='Thank you. Your article is with our team. If we publish it, it will appear on the blog.';m.className='wf__msg wf__msg--ok'}else{m.textContent=j.error||'Could not send. Please try again.';m.className='wf__msg wf__msg--err'}}catch(x){m.textContent='Network error. Please try again.';m.className='wf__msg wf__msg--err'}b.disabled=false});
+</script>`;
+fs.writeFileSync(path.join(OUT, 'write.html'), page({
+  title: 'Write for Us: Submit a Blog Post | Autofy', path: '/blog/write', og: SITE + '/assets/og.png', type: 'website', main: form,
+  desc: 'Share your knowledge on websites, apps, AI and SEO. Send an article to the Autofy blog and get published with your name.',
+  ld: [crumbs([['Home', '/'], ['Blog', '/blog'], ['Write for us', '/blog/write']])]
+}).replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex, follow">'));
 
 const rfc = d => new Date(d + 'T00:00:00Z').toUTCString();
 fs.writeFileSync(path.join(OUT, 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>
