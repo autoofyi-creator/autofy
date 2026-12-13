@@ -545,7 +545,7 @@ details[open]>summary::after{transform:rotate(45deg)}
 .exp__in{display:grid;gap:36px;align-items:center}
 .exp__big{position:relative;display:flex;align-items:flex-end;gap:14px}.exp__big::before{content:"";position:absolute;left:-10%;top:-10%;width:70%;height:120%;background:radial-gradient(closest-side,rgba(0,113,227,.45),transparent);pointer-events:none}.odo,.exp__yrs{position:relative}
 .odo{display:block;height:1em;overflow:hidden;font-size:clamp(150px,44vw,230px);line-height:1;font-weight:800;letter-spacing:-.06em;color:#fff}
-.odo__col{display:block;transform:translateY(-8em);transition:transform 2.2s cubic-bezier(.16,.84,.2,1) .2s;will-change:transform}
+.odo__col{display:block;transform:translateY(-3em);transition:transform 1.6s cubic-bezier(.16,.84,.2,1) .2s;will-change:transform}
 .odo i{display:block;height:1em;font-style:normal;line-height:1}
 .js .exp.reveal:not(.in) .odo__col{transform:none}
 .exp__yrs{padding-bottom:.35em;font-size:clamp(30px,7vw,46px);font-weight:750;letter-spacing:-.03em;line-height:1;color:#64b5ff}
@@ -561,7 +561,7 @@ details[open]>summary::after{transform:rotate(45deg)}
 .exp.in .exp__track b{background:var(--blue);border-color:#64b5ff;transform:scale(1.15)}
 .exp__track span{font-size:11px;color:#6e6e73;font-weight:600;letter-spacing:.04em}
 @media(min-width:760px){.exp{padding:88px 0}.exp__in{grid-template-columns:auto 1fr;gap:72px}.odo{font-size:clamp(200px,24vw,300px)}}
-@media(prefers-reduced-motion:reduce){.odo__col,.exp__track::after,.exp__track b{transition:none!important}.js .exp.reveal:not(.in) .odo__col{transform:translateY(-8em)}}
+@media(prefers-reduced-motion:reduce){.odo__col,.exp__track::after,.exp__track b{transition:none!important}.js .exp.reveal:not(.in) .odo__col{transform:translateY(-3em)}}
 
 /* ---- countries marquee ---- */
 .cty{padding:56px 0 64px;background:var(--grey);overflow:hidden}
