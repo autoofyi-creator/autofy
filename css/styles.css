@@ -739,3 +739,13 @@ details[open]>summary::after{transform:rotate(45deg)}
 .ind.section--dark::before{animation:indglow 9s ease-in-out infinite alternate}
 .ind.is-off::before{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.ind.section--dark::before{animation:none}}
+
+/* Industry cards with illustration on top */
+.ind__card{padding:0}
+.ind__img{aspect-ratio:320/170;overflow:hidden;background:#0a0a0c;border-bottom:1px solid rgba(255,255,255,.08)}
+.ind__img svg{display:block;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.ind__b{position:relative;padding:0 20px 22px}
+.ind__b .ind__ic{margin-top:-24px;position:relative;z-index:2;width:48px;height:48px;border:3px solid #0e0e10}
+.ind__card h3{margin-top:12px}
+@media(hover:hover){.ind__card:hover .ind__img svg{transform:scale(1.07)}}
+@media(max-width:639px){.ind__card h3{font-size:19px}.ind__card ul{font-size:15px}}
