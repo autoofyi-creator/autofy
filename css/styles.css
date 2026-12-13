@@ -749,3 +749,4 @@ details[open]>summary::after{transform:rotate(45deg)}
 .ind__card h3{margin-top:12px}
 @media(hover:hover){.ind__card:hover .ind__img svg{transform:scale(1.07)}}
 @media(max-width:639px){.ind__card h3{font-size:19px}.ind__card ul{font-size:15px}}
+#enterprise + #industries{border-top:1px solid rgba(255,255,255,.1)}
