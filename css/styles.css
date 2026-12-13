@@ -750,20 +750,16 @@ details[open]>summary::after{transform:rotate(45deg)}
 @media(hover:hover){.ind__card:hover .ind__img svg{transform:scale(1.07)}}
 @media(max-width:639px){.ind__card h3{font-size:19px}.ind__card ul{font-size:15px}}
 
-/* Enterprise section on light grey */
-#enterprise.ent--light{background:#f5f5f7;color:var(--ink)}
-.ent--light .ent__head p{color:#515154}
-.ent--light .ent__line{background:#d2d2d7}
-.ent--light .ent__flow li b{background:#fff;border-color:#d2d2d7;color:#6e6e73}
-.ent--light .ent__flow li span{color:#6e6e73}
-.ent--light .ent__flow li.on span{color:var(--ink)}
-.ent--light .ent__card{background:#fff;border-color:#e5e5ea}
-.ent--light .ent__ico{background:#f2f2f7;color:#0071e3}
-.ent--light .ent__n{color:#c7c7cc}
-.ent--light .ent__card h3{color:var(--ink)}
-.ent--light .ent__card p{color:#515154}
-.ent--light .ent__more{color:#0071e3}
-.ent--light .ent__list li{color:#424245}
-.ent--light .ent__card::before{background:radial-gradient(260px circle at var(--mx) var(--my),rgba(0,113,227,.14),transparent 70%)}
-@media(hover:hover){.ent--light .ent__card:hover,.ent--light .ent__card.hl{border-color:#0071e3;box-shadow:0 24px 48px -26px rgba(0,113,227,.4)}.ent--light .ent__card:hover .ent__n,.ent--light .ent__card.hl .ent__n{color:#0071e3}}
-.ent--light .ent__card:focus-within{border-color:#0071e3}
+
+/* Softer page: tinted section backgrounds instead of all white */
+:root{--sky:#eaf2ff}
+#services,#process,#faq{background:#eef5ff}
+#industries{background:#f5f5f7}
+#work{background:var(--sky)}
+#ads{background:#f5f5f7}
+.ind__card{background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.07)}
+.ind__b .ind__ic{border-color:#fff}
+.ind__card h3{color:var(--ink)}.ind__card ul{color:#515154}.ind__card li::before{background:#c7c7cc}
+.ind__ic{background:#eaf2ff;color:#0071e3}
+@media(hover:hover){.ind__card:hover{box-shadow:0 0 0 1px rgba(0,113,227,.4),0 22px 44px -24px rgba(0,113,227,.45)}.ind__card:hover .ind__ic{background:#0a84ff;color:#fff}}
+.ind__img{background:#0a0a0c}
