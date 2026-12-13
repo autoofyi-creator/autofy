@@ -684,3 +684,21 @@ details[open]>summary::after{transform:rotate(45deg)}
 
 @media(hover:hover){.orb__n:hover .orb__i,.orb__n:focus-visible .orb__i{transform:scale(1.55);stroke:#fff}}
 .orb{max-width:520px}
+
+/* Industries: light, transform/opacity only */
+.ind{content-visibility:auto;contain-intrinsic-size:1px 900px}
+.ind__head{max-width:640px}
+.ind__head p{margin-top:12px;color:#424245}
+.ind__grid{display:grid;gap:14px;margin-top:32px}
+.ind__card{position:relative;overflow:hidden;padding:24px 22px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.07)}
+.ind__card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:#0a84ff;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.ind__ic{display:grid;place-items:center;width:52px;height:52px;border-radius:15px;background:#f2f2f7;color:#0071e3;transition:transform .4s cubic-bezier(.2,.8,.2,1),background .25s,color .25s}
+.ind__card h3{margin-top:16px;font-size:20px;letter-spacing:-.02em}
+.ind__card ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px;color:#515154;font-size:15.5px}
+.ind__card li{position:relative;padding-left:16px}
+.ind__card li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:#c7c7cc;transition:background .25s,transform .25s}
+.ind__more{margin-top:28px;color:#424245}.ind__more a{color:#0071e3}
+@media(hover:hover){.ind__card{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}.ind__card:hover{transform:translateY(-6px);box-shadow:0 0 0 1px rgba(0,113,227,.25),0 18px 40px -20px rgba(0,0,0,.25)}.ind__card:hover::before{transform:scaleX(1)}.ind__card:hover .ind__ic{transform:scale(1.14) rotate(-6deg);background:#0a84ff;color:#fff}.ind__card:hover li::before{background:#0a84ff;transform:scale(1.3)}}
+@media(min-width:640px){.ind__grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1040px){.ind__grid{grid-template-columns:repeat(4,1fr);gap:16px}}
+@media(prefers-reduced-motion:reduce){.ind__card,.ind__ic,.ind__card::before{transition:none}}
