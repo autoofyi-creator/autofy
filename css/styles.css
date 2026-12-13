@@ -595,3 +595,26 @@ details[open]>summary::after{transform:rotate(45deg)}
 @media(prefers-reduced-motion:reduce){.shots img{animation:none}.btn::after{display:none}.prog{display:none}}
 #enterprise,#ads,#concepts,#process,#timezones,#faq,#countries{content-visibility:auto;contain-intrinsic-size:auto 900px}
 .tab-off *{animation-play-state:paused!important}
+
+/* Hero showcase: dark stage, fanned phones, floating chips (transform/opacity only) */
+.stage{position:relative;isolation:isolate;padding:34px 14px 30px;border-radius:30px;background:#050507;overflow:hidden}
+.stage__glow{position:absolute;inset:-20% -10% auto;height:90%;z-index:-1;background:radial-gradient(closest-side,rgba(10,132,255,.55),rgba(94,92,230,.28) 55%,transparent 75%);animation:glowp 6s ease-in-out infinite alternate}
+.stage::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 100% 100%,rgba(255,159,10,.22),transparent 45%)}
+@keyframes glowp{to{transform:scale(1.15) translateY(6%);opacity:.8}}
+.stage .shots{display:flex;justify-content:center;align-items:flex-end;gap:0;padding-top:8px}
+.stage .shots img{width:35%;flex:none;border:5px solid #1c1c1e;border-radius:24px;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 30px 50px -20px rgba(0,0,0,.9);margin:0;animation:phf 6s ease-in-out infinite alternate;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.stage .shots img:nth-child(1){--r:-7deg;--y:18px;transform:rotate(-7deg) translateY(18px);margin-right:-7%;z-index:1}
+.stage .shots img:nth-child(2){--r:0deg;--y:-6px;width:40%;margin-top:0;z-index:3;transform:translateY(-6px)}
+.stage .shots img:nth-child(3){--r:7deg;--y:18px;transform:rotate(7deg) translateY(18px);margin-left:-7%;margin-top:0;z-index:2;animation-delay:-2.5s}
+.stage .shots img:nth-child(2){animation-delay:-1.2s}
+@keyframes phf{from{transform:rotate(var(--r)) translateY(var(--y))}to{transform:rotate(var(--r)) translateY(calc(var(--y) - 12px))}}
+.chip{position:absolute;z-index:4;display:flex;align-items:center;gap:8px;padding:9px 14px 9px 11px;border-radius:999px;background:rgba(255,255,255,.96);color:#1d1d1f;font-size:12px;font-weight:600;white-space:nowrap;box-shadow:0 10px 30px -8px rgba(0,0,0,.6);animation:chipf 5s ease-in-out infinite alternate}
+.chip b{width:9px;height:9px;border-radius:50%;background:#30d158;box-shadow:0 0 0 4px rgba(48,209,88,.25)}
+.chip--a{top:9%;left:4%}.chip--b{top:46%;right:3%;animation-delay:-1.7s}.chip--b b{background:#0a84ff;box-shadow:0 0 0 4px rgba(10,132,255,.25)}
+.chip--c{bottom:9%;left:6%;animation-delay:-3.2s}.chip--c b{background:#ff9f0a;box-shadow:0 0 0 4px rgba(255,159,10,.28)}
+@keyframes chipf{from{transform:translateY(0)}to{transform:translateY(-9px)}}
+@media(hover:hover){.stage:hover .shots img{animation-play-state:paused}.stage .shots img:hover{transform:translateY(-22px) scale(1.04);z-index:5}}
+@media(min-width:760px){.stage{padding:48px 24px 40px}.chip{font-size:13px}}
+.stage ~ figcaption{margin-top:14px}
+[data-anim].is-off .stage__glow,[data-anim].is-off .chip{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.stage__glow,.chip,.stage .shots img{animation:none!important}}
