@@ -8,6 +8,6 @@ Static site hosted on Vercel, deployed automatically from the `main` branch of t
 - `api/lead.js` emails you the visitor's name and number from that form. It needs a `RESEND_API_KEY` environment variable in Vercel (optional `TO_EMAIL`, `FROM_EMAIL`). Without it the form falls back to FormSubmit.co.
 
 ## Posting to the blog
-1. Add a file `content/blog/your-title.md` (the file name becomes the URL).
-2. Start it with: `---` / `title:` / `description:` (150-160 chars) / `date: YYYY-MM-DD` / `tags: SEO, India` / `---`, then write in Markdown (`##` headings, lists, links, `![alt](/assets/x.webp)` images). Add `draft: true` to hide it.
-3. Commit to `main` (GitHub web editor works). A GitHub Action runs `node scripts/build-blog.js` and commits the pages, sitemap and RSS feed; Vercel then deploys.
+**Easiest:** go to https://www.autofyy.online/blog/admin and sign in with the owner account (autoofyi@gmail.com). Write, edit, unpublish or delete posts there. Posts are stored in Supabase (table `blog_posts`) and appear on /blog and in the sitemap within about a minute. Only that account can write or delete (Row Level Security in the database); everyone else can only read published posts.
+
+**Alternative:** add `content/blog/your-title.md` with frontmatter (`title`, `description`, `date`, `tags`) and commit to `main`; a GitHub Action builds the page.

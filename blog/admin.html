@@ -3,27 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Write for Us: Submit a Blog Post | Autofy</title>
-<meta name="description" content="Share your knowledge on websites, apps, AI and SEO. Send an article to the Autofy blog and get published with your name.">
-<link rel="canonical" href="https://www.autofyy.online/blog/write">
-<meta name="robots" content="noindex, follow">
+<title>Blog admin | Autofy</title>
+<meta name="description" content="Private blog admin.">
+<link rel="canonical" href="https://www.autofyy.online/blog/admin">
+<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Autofy blog" href="/blog/feed.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Autofy">
-<meta property="og:url" content="https://www.autofyy.online/blog/write">
-<meta property="og:title" content="Write for Us: Submit a Blog Post | Autofy">
-<meta property="og:description" content="Share your knowledge on websites, apps, AI and SEO. Send an article to the Autofy blog and get published with your name.">
+<meta property="og:url" content="https://www.autofyy.online/blog/admin">
+<meta property="og:title" content="Blog admin | Autofy">
+<meta property="og:description" content="Private blog admin.">
 <meta property="og:image" content="https://www.autofyy.online/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/styles.css">
-<link rel="stylesheet" href="/css/blog.css?v=3">
+<link rel="stylesheet" href="/css/blog.css?v=4">
 <script>document.documentElement.classList.add('js')</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.autofyy.online/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.autofyy.online/blog"},{"@type":"ListItem","position":3,"name":"Write for us","item":"https://www.autofyy.online/blog/write"}]}</script>
+
+
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -60,28 +61,32 @@
   </div>
 </div>
 <main id="main">
-<section class="phero"><div class="container"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><i aria-hidden="true">/</i><a href="/blog">Blog</a><i aria-hidden="true">/</i><span aria-current="page">Write for us</span></nav>
-<h1>Write a post for the Autofy blog</h1>
-<p class="phero__lede">Anyone can send an article about websites, apps, AI, SEO or running a business online. We read every submission and publish the helpful ones with your name on them.</p></div></section>
-<section class="psec"><div class="container bl__narrow">
-<form class="wf" id="wf" novalidate>
-<label>Your name<input name="name" required maxlength="100" autocomplete="name"></label>
-<label>Your email <small>(not published)</small><input name="email" type="email" required maxlength="150" autocomplete="email"></label>
-<label>Article title<input name="title" required maxlength="140"></label>
-<label>Short summary <small>(shown on Google, 30 to 160 characters)</small><input name="summary" required maxlength="200"></label>
-<label>Topic tags <small>(comma separated, optional)</small><input name="tags" maxlength="80" placeholder="SEO, Web development"></label>
-<label>Your article <small>(at least 150 words; use ## for headings and - for lists)</small><textarea name="body" required rows="14" maxlength="20000"></textarea></label>
-<input class="wf__hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-<p class="wf__rules">By sending, you confirm the article is your own work and you allow us to publish it. We may edit for clarity, and we do not publish ads, spam or more than 5 links.</p>
-<button class="btn btn--lg" type="submit">Send for review</button>
-<p class="wf__msg" id="wfMsg" role="status" aria-live="polite"></p>
-</form></div></section>
-<script>
-document.getElementById('wf').addEventListener('submit',async function(e){e.preventDefault();var f=this,m=document.getElementById('wfMsg'),b=f.querySelector('button');
-if(!f.reportValidity())return;b.disabled=true;m.textContent='Sending...';m.className='wf__msg';
-try{var r=await fetch('/api/blog-submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});var j=await r.json().catch(function(){return{}});
-if(r.ok&&j.ok){f.reset();m.textContent='Thank you. Your article is with our team. If we publish it, it will appear on the blog.';m.className='wf__msg wf__msg--ok'}else{m.textContent=j.error||'Could not send. Please try again.';m.className='wf__msg wf__msg--err'}}catch(x){m.textContent='Network error. Please try again.';m.className='wf__msg wf__msg--err'}b.disabled=false});
-</script>
+<section class="ad"><div class="container bl__narrow">
+<div id="adLogin" class="ad__card" hidden>
+<h1>Blog admin</h1><p class="ad__sub">Sign in to write, edit or delete posts. Only the owner account can do this.</p>
+<form id="adLoginForm" class="wf" novalidate>
+<label>Email<input name="email" type="email" required autocomplete="username"></label>
+<label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+<button class="btn btn--lg" type="submit">Sign in</button><p class="wf__msg" id="adLoginMsg" role="status" aria-live="polite"></p>
+</form></div>
+<div id="adApp" hidden>
+<div class="ad__top"><div><h1>Blog admin</h1><p class="ad__sub" id="adWho"></p></div><div class="ad__acts"><button class="ad__btn" id="adNew" type="button">New post</button><button class="ad__btn ad__btn--ghost" id="adOut" type="button">Sign out</button></div></div>
+<form id="adForm" class="wf ad__card" novalidate hidden>
+<h2 id="adFormTitle">New post</h2>
+<label>Title<input name="title" required maxlength="160"></label>
+<label>Web address <small>(letters, numbers and dashes; becomes /blog/p/your-address)</small><input name="slug" required maxlength="80" pattern="[a-z0-9-]{3,80}"></label>
+<label>Short summary <small>(shown on Google, about 150 characters)</small><input name="description" required maxlength="300"></label>
+<label>Tags <small>(comma separated)</small><input name="tags" maxlength="120" placeholder="SEO, Web development"></label>
+<label>Author<input name="author" maxlength="80" value="The Autofy team"></label>
+<label>Cover image address <small>(optional, a full https link or /assets/... file)</small><input name="image" maxlength="300"></label>
+<label>Article <small>(Markdown: ## heading, - list, **bold**, [link](https://...), ![alt](image-url))</small><textarea name="body" required rows="16" maxlength="60000"></textarea></label>
+<label class="ad__chk"><input type="checkbox" name="published" checked> Publish on the blog (untick to save as a draft)</label>
+<div class="ad__acts"><button class="btn" type="submit" id="adSave">Save post</button><button class="ad__btn ad__btn--ghost" type="button" id="adCancel">Cancel</button></div>
+<p class="wf__msg" id="adMsg" role="status" aria-live="polite"></p>
+</form>
+<h2 class="ad__h">Your posts</h2><div id="adList" class="ad__list"><p class="ad__sub">Loading...</p></div>
+<p class="ad__sub">File-based posts (added in GitHub) are not listed here.</p>
+</div></div></section>
 </main>
 <footer class="foot foot--pages">
   <div class="container">
@@ -103,5 +108,7 @@ if(r.ok&&j.ok){f.reset();m.textContent='Thank you. Your article is with our team
   <a href="tel:+919366065001">Call</a>
 </div>
 <script src="/js/page.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/js/blog-admin.js?v=1"></script>
 </body>
 </html>
