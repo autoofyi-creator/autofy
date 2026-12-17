@@ -33,7 +33,7 @@ function page({ title, desc, path, og, type, ld, main, noindex, extraHead = '' }
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/styles.css">
-<link rel="stylesheet" href="/css/blog.css?v=4">
+<link rel="stylesheet" href="/css/blog.css?v=5">
 <script>document.documentElement.classList.add('js')</script>
 ${extraHead}
 ${(ld || []).map(jsonld).join('\n')}
@@ -78,7 +78,7 @@ ${related.length ? `<section class="psec psec--grey"><div class="container"><h2 
 function renderIndex(posts) {
   const main = `<section class="phero"><div class="container"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><i aria-hidden="true">/</i><span aria-current="page">Blog</span></nav>
 <h1>Web development and SEO guides from Autofy</h1>
-<p class="phero__lede">Plain-English advice on websites, apps, AI and getting found on Google, written by the team that builds them in India for clients around the world.</p></div></section>
+<p class="phero__lede">Plain-English advice on websites, apps, AI and getting found on Google, written by the team that builds them in India for clients around the world.</p><p class="bl__adm"><a class="ad__btn ad__btn--ghost" href="/blog/admin">Admin login: write or delete posts</a></p></div></section>
 <section class="psec"><div class="container">${posts.length ? `<div class="bl__grid">${posts.map(card).join('')}</div>` : '<p>First articles coming soon.</p>'}</div></section>`;
   return page({ title: 'Blog: Web Development, SEO and App Guides | Autofy', path: '/blog', og: SITE + '/assets/og.png', type: 'website', main,
     desc: 'Practical guides on website development, SEO, mobile apps and AI for businesses in India and abroad, from the Autofy team in Tripura.',

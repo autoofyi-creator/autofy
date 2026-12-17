@@ -54,3 +54,4 @@
 .ad__row b{display:block;font-size:17px}.ad__row small{display:block;color:#6e6e73;margin-top:2px;word-break:break-all}
 .ad__tag{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:99px;background:#f2f2f7;color:#6e6e73;font-size:12px;font-weight:600}.ad__tag--on{background:#e3f6e8;color:#1a7f37}
 .ad__chk{display:flex!important;grid-template-columns:none;align-items:center;gap:10px;font-weight:500!important}.ad__chk input{width:auto}
+.bl__adm{margin-top:18px}
