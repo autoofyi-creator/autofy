@@ -896,3 +896,21 @@ details[open]>summary::after{transform:rotate(45deg)}
   #process .steps h3{font-size:1.3rem}
 }
 @media(prefers-reduced-motion:reduce){.svc,.svc__ic,#process .steps li{transition:none}}
+
+/* tablet + phone polish */
+@media(min-width:760px) and (max-width:1039px){
+  .work__grid{grid-template-columns:1fr 1fr;gap:20px}
+  .work__grid .card.card--wide{grid-column:1/-1}
+  .work__grid .poster{height:360px}
+  .work__grid .poster--billket{height:auto}
+  .clocks{grid-template-columns:repeat(4,1fr)}
+  .clocks li:first-child{grid-column:1/-1}
+  .hero__orb{max-width:560px}
+  .exp{padding:72px 0}
+}
+@media(max-width:759px){
+  .exp{padding:52px 0 44px}
+  .exp__in{gap:26px}
+  .exp__track{margin-top:26px}
+}
+@media(max-width:759px){.svc__jump{margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50% + 0px);width:100vw;max-width:100vw;box-sizing:border-box}}
