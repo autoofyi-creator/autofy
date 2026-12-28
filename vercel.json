@@ -98,11 +98,6 @@
       "permanent": true
     },
     {
-      "source": "/services",
-      "destination": "/#services",
-      "permanent": true
-    },
-    {
       "source": "/index",
       "destination": "/",
       "permanent": true
@@ -111,6 +106,21 @@
       "source": "/index.html",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/#solutions",
+      "permanent": true
+    },
+    {
+      "source": "/services/:slug",
+      "destination": "/#solutions",
+      "permanent": true
+    },
+    {
+      "source": "/solutions",
+      "destination": "/#solutions",
+      "permanent": false
     }
   ],
   "rewrites": [
