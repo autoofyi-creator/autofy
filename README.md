@@ -16,4 +16,4 @@ Static site hosted on Vercel, deployed automatically from the `main` branch of t
 
 - `content/solutions.js` is the source for the ten solutions. Edit it, then run `node scripts/build-site.js` to regenerate `index.html` and `solutions/*.html`.
 - 3D scenes: `assets/3d/scene.v1.js` (three.js, loaded only when a scene scrolls into view, paused off-screen). Posters in `assets/3d/posters/` are 3D renders used as the first paint and as the fallback when WebGL is unavailable.
-- Theme: `css/dt.css` (light page, black sections, same palette as before). Bump `?v=` in `scripts/build-site.js`, `api/_lib/render.js` and the legacy pages when it changes.
+- Theme: `css/stage.css` holds the 3D panel and small additions; everything else uses the original `css/styles.css`. Bump `STAGE_V` in `scripts/build-site.js` when stage.css or stage.js changes.

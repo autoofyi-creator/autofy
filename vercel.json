@@ -109,17 +109,17 @@
     },
     {
       "source": "/services",
-      "destination": "/#solutions",
+      "destination": "/#services",
       "permanent": true
     },
     {
       "source": "/services/:slug",
-      "destination": "/#solutions",
+      "destination": "/#services",
       "permanent": true
     },
     {
       "source": "/solutions",
-      "destination": "/#solutions",
+      "destination": "/#services",
       "permanent": false
     }
   ],

@@ -34,7 +34,7 @@ function page({ title, desc, path, og, type, ld, main, noindex, extraHead = '' }
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/styles.css">
 <link rel="stylesheet" href="/css/blog.css?v=5">
-<link rel="stylesheet" href="/css/dt.css?v=7">
+
 <script>document.documentElement.classList.add('js')</script>
 ${extraHead}
 ${(ld || []).map(jsonld).join('\n')}
