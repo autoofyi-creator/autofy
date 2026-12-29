@@ -6,7 +6,7 @@ const ROOT = path.join(__dirname, '..');
 const S = require('../content/solutions.js');
 const SITE = 'https://www.autofyy.online';
 const CAL = 'https://calendly.com/autoofy/30min';
-const CSS_V = 35, STAGE_V = 3, REF_V = 6;
+const CSS_V = 35, STAGE_V = 3, REF_V = 7;
 const top = fs.readFileSync(path.join(__dirname, 'partials/top.html'), 'utf8');
 const bottom = fs.readFileSync(path.join(__dirname, 'partials/bottom.html'), 'utf8');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -414,21 +414,35 @@ function solution(s, i) {
 <div class="phero__actions"><a class="btn btn--lg" href="${CAL}" target="_blank" rel="noopener">Discuss this for your stores</a><a class="link" href="#how">How it works ↓</a></div>
 </div>${stage(s.mode, s.variant, `/assets/3d/posters/${s.slug}.webp`, s.name + ' 3D concept', CHIPS[s.slug], true)}</div></section>
 
-<section class="psec"><div class="container sp"><h2>The problem</h2><div class="sp__b"><div class="prose"><p>${esc(s.problem)}</p></div></div></div></section>
+<section class="xs xs--lead"><div class="container xs__lead">
+  <div><p class="eyebrow"><b>01</b> The problem</p><p class="xs__big">${esc(s.problem)}</p></div>
+  <aside class="xs__facts" aria-label="At a glance">
+    <div><h3>Who benefits</h3><ul>${s.buyers.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div><h3>Connects to</h3><ul>${s.integrates.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+  </aside>
+</div></section>
 
-<section class="psec psec--grey"><div class="container sp"><h2>What Autofy provides</h2><div class="sp__b">${incl(s.tech)}</div></div></section>
+<section class="xs"><div class="container">
+  <p class="eyebrow"><b>02</b> What Autofy provides</p>
+  <div class="xgrid">${s.tech.map((x, k) => `<div class="xcell"><i>${pad(k + 1)}</i><p>${esc(x)}</p></div>`).join('')}</div>
+</div></section>
 
-<section class="psec" id="how"><div class="container sp"><h2>How it works</h2><div class="sp__b"><ol class="steps steps--page">${steps}</ol></div></div></section>
+<section class="xs xs--dark" id="how"><div class="container">
+  <p class="eyebrow"><b>03</b> How it works</p>
+  <ol class="xflow">${s.how.map((h, k) => `<li><i>${pad(k + 1)}</i><p>${esc(h)}</p></li>`).join('')}</ol>
+</div></section>
 
-<section class="psec psec--grey"><div class="container sp"><h2>How it helps the business</h2><div class="sp__b">${incl(s.helps)}</div></div>
-<div class="container sp sp--next"><h2>Where the value comes from</h2><div class="sp__b">${tags(s.drivers)}<div class="prose" style="margin-top:22px"><p><b>How we measure it.</b> ${esc(s.measure)} We agree the baseline with you before the pilot starts, so there is no argument afterwards about what changed.</p></div></div></div></section>
+<section class="xs"><div class="container xs__two">
+  <div><p class="eyebrow"><b>04</b> How it helps the business</p><ul class="xlist">${s.helps.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+  <div class="xbox"><h3>Where the value comes from</h3>${tags(s.drivers)}<p class="xbox__m"><b>How we measure it.</b> ${esc(s.measure)} We agree the baseline with you before the pilot starts, so there is no argument afterwards about what changed.</p></div>
+</div></section>
 
-<section class="psec"><div class="container sp"><h2>Who benefits</h2><div class="sp__b">${tags(s.buyers)}</div></div>
-<div class="container sp sp--next"><h2>Connects to</h2><div class="sp__b">${tags(s.integrates)}</div></div>
-<div class="container sp sp--next"><h2>What is realistic</h2><div class="sp__b"><p class="callout" style="margin-top:0">${esc(s.realistic)}</p></div></div></section>
+<section class="xs xs--tight"><div class="container"><div class="xreal"><p class="eyebrow"><b>05</b> What is realistic</p><p>${esc(s.realistic)}</p></div></div></section>
 
-<section class="psec psec--grey"><div class="container sp"><h2>Related solutions</h2><div class="sp__b"><div class="related">${rel.map(r => `<a href="/solutions/${r.slug}"><b>${esc(r.name)}</b><span>${esc(r.short)}</span></a>`).join('')}</div></div></div></section>
-
+<section class="xs xs--grey"><div class="container">
+  <p class="eyebrow"><b>06</b> Related solutions</p>
+  <div class="related">${rel.map(r => `<a href="/solutions/${r.slug}"><b>${esc(r.name)}</b><span>${esc(r.short)}</span></a>`).join('')}</div>
+</div></section>
 <section class="cta"><div class="container"><h2>Is this worth piloting in your stores?</h2><p>A free 30-minute call. We will look at your systems, estimate what a pilot would involve, and tell you honestly if this is not the right first step.</p><div class="cta__btns"><a class="btn btn--lg" href="${CAL}" target="_blank" rel="noopener">Book a free call</a><a class="btn btn--lg btn--ghost-d" href="mailto:info@autofyy.online?subject=${encodeURIComponent(s.name)}">info@autofyy.online</a></div></div></section>
 </article>
 </main>
