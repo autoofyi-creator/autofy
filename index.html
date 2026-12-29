@@ -21,7 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/styles.css?v=35">
 <link rel="stylesheet" href="/css/stage.css?v=3">
-<link rel="stylesheet" href="/css/refine.css?v=2">
+<link rel="stylesheet" href="/css/refine.css?v=3">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="alternate" type="application/rss+xml" title="Autofy blog" href="/blog/feed.xml">
 <link rel="preload" as="image" href="/assets/3d/posters/hero.webp" fetchpriority="high">
@@ -284,25 +284,65 @@
   <div class="container">
     <header class="work__head reveal">
       <p class="eyebrow"><b>06</b> Products</p><h2>Software we build and run ourselves</h2>
-      <p>We operate our own live products, so we design for monitoring, updates and support, not only for the demo.</p>
+      <p>Live products and demo apps you can install on an Android phone today. We operate our own software, so we design for monitoring, updates and support, not only for the demo.</p>
     </header>
+
     <div class="work__grid">
-      <article class="card card--wide reveal">
+      <article class="card reveal">
+        <div class="poster poster--salon" aria-label="Screens from the salon app"><span class="poster__tag">Salon &amp; spa booking</span><div class="poster__ph"><img src="/assets/screens/home.webp" alt="Salon app: home" loading="lazy" width="480" height="1040"><img src="/assets/screens/explore.webp" alt="Salon app: lookbook" loading="lazy" width="480" height="1040"><img src="/assets/screens/bookings.webp" alt="Salon app: bookings" loading="lazy" width="480" height="1040"></div></div>
+        <div class="card__body">
+          <h3>Salon booking app</h3>
+          <p>For salons and spas. Browse treatments, pick a stylist, book a slot, save favourites and manage a membership.</p>
+          <p class="card__note"><b>No login needed.</b> Install it and it opens straight away. Android, 6.6&nbsp;MB.</p>
+          <a class="btn btn--lg btn--block" href="/downloads/autofy-salon-demo.apk" download data-apk>Download for Android</a>
+        </div>
+      </article>
+
+      <article class="card reveal">
         <div class="poster poster--billket"><img src="/assets/billket-feature.webp" alt="Billket: GST billing and inventory app for your shop, with invoices, barcode billing, stock tracking and reports" loading="lazy" width="1024" height="500"></div>
         <div class="card__body">
-          <h3>Billket, billing for retailers</h3>
-          <p>Invoices, GST billing and stock for small shops and wholesalers. Create bills, track payments and see the day’s sales at a glance.</p>
-          <p class="card__note"><b>Live on Google Play.</b> Also on the web at <a href="https://billket.com" target="_blank" rel="noopener">billket.com</a>.</p>
+          <h3>Billing software</h3>
+          <p>Invoices and billing for small businesses. Create bills, track what’s been paid and see the day’s sales at a glance.</p>
+          <p class="card__note"><b>Now live on Google Play.</b> Android. Also on the web at <a href="https://billket.com" target="_blank" rel="noopener">billket.com</a>.</p>
           <a class="btn btn--lg btn--block" href="https://play.google.com/store/apps/details?id=com.billket.app" target="_blank" rel="noopener">Get it on Google Play</a>
         </div>
       </article>
+
+      <article class="card card--wide reveal">
+        <div class="poster poster--stock" aria-label="Screens from the stock investing app"><span class="poster__tag">Investing concept · simulated data</span><div class="poster__ph"><img src="/assets/screens/stock-home.webp" alt="Stock app: portfolio value and quick actions" loading="lazy" width="480" height="1040"><img src="/assets/screens/stock-markets.webp" alt="Stock app: market indices, breadth and sector heatmap" loading="lazy" width="480" height="1040"><img src="/assets/screens/stock-portfolio.webp" alt="Stock app: portfolio, baskets and health score" loading="lazy" width="480" height="1040"></div></div>
+        <div class="card__body">
+          <h3>Stock investing app</h3>
+          <p>A concept investing app: portfolio value, theme baskets, a market heatmap, monthly SIPs and a portfolio health score.</p>
+          <p class="card__note"><b>Demo login:</b> any 10-digit number and any code, then pick a 4-digit passcode. All data is simulated. Android, under 1&nbsp;MB.</p>
+          <a class="btn btn--lg btn--block" href="/downloads/autofy-stock-demo.apk" download>Download for Android</a>
+        </div>
+      </article>
     </div>
+
+    <details class="install reveal">
+      <summary>How to install an APK on Android</summary>
+      <ol>
+        <li>Open this page on your Android phone and tap <b>Download</b>.</li>
+        <li>Tap the downloaded file. If Android asks, allow <b>Install unknown apps</b> for your browser.</li>
+        <li>Tap <b>Install</b>, then <b>Open</b>. These are demo builds, so Play Protect may show a warning once. Choose <b>Install anyway</b>.</li>
+        <li>Using an iPhone? Message us and we’ll send you a TestFlight invite.</li>
+      </ol>
+    </details>
+
     <a class="live reveal" href="https://chatishai.com" target="_blank" rel="noopener">
       <span>
         <b>Also live: Chatish AI</b>
         <span>An AI support agent for websites. It learns your content, answers customers, and hands over to a human when needed.</span>
       </span>
       <span class="live__go">chatishai.com&nbsp;↗</span>
+    </a>
+
+    <a class="live reveal" href="https://billket.com" target="_blank" rel="noopener">
+      <span>
+        <b>Also live: Billket on the web</b>
+        <span>Our second website: GST billing, stock and payments for Indian businesses, now on the web and on Google Play.</span>
+      </span>
+      <span class="live__go">billket.com&nbsp;↗</span>
     </a>
   </div>
 </section>
