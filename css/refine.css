@@ -205,3 +205,22 @@ h3{font-weight:600}
 }
 .svc::after{display:none!important}
 .svc h3 a:hover{color:inherit;text-decoration:none}
+
+/* ===== solutions as a clean index list (no cartoon thumbnails) ===== */
+#services .split__body{display:block!important;border:0;border-top:1px solid #0b0b0d;border-radius:0;background:none;overflow:visible}
+#services .svc,#services .svc:last-of-type,#services .svc:hover{display:grid!important;grid-template-columns:1fr;gap:6px 24px;padding:26px 0!important;margin:0;border:0;border-bottom:1px solid var(--hair);border-radius:0;background:none;box-shadow:none!important;transform:none;grid-column:auto}
+#services .svc .svc__img{display:none!important}
+#services .svc__no{grid-column:1;padding:0;margin:0;order:0}
+#services .svc>h3,#services .svc>p{margin:0;grid-column:1}
+#services .svc h3{font-size:1.4rem}
+#services .svc>p:not(.svc__get){margin:0;font-size:16px;max-width:38em}
+#services .svc .svc__get{margin:8px 0 0;padding:0;border:0;max-width:44em}
+#services .svc h3 a::after{display:inline-block;content:"\2192";margin-left:.45em;color:var(--blue);opacity:.0;transform:translateX(-6px);transition:opacity .2s,transform .2s}
+@media(hover:hover){#services .svc:hover h3 a::after{opacity:1;transform:none}#services .svc:hover{background:linear-gradient(90deg,#f7f9fc,transparent)}}
+@media(min-width:900px){
+  #services .svc,#services .svc:last-of-type,#services .svc:hover{grid-template-columns:56px minmax(0,1.1fr) minmax(0,1fr);align-items:start;gap:0 40px;padding:30px 0!important}
+  #services .svc__no{grid-column:1;grid-row:1/3;padding-top:8px}
+  #services .svc>h3{grid-column:2;grid-row:1}
+  #services .svc>p:not(.svc__get){grid-column:2;grid-row:2;margin-top:8px}
+  #services .svc .svc__get{grid-column:3;grid-row:1/3;margin:0;padding:4px 0 0 24px;border-left:1px solid var(--hair)}
+}
