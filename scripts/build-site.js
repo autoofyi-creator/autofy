@@ -6,7 +6,7 @@ const ROOT = path.join(__dirname, '..');
 const S = require('../content/solutions.js');
 const SITE = 'https://www.autofyy.online';
 const CAL = 'https://calendly.com/autoofy/30min';
-const CSS_V = 35, STAGE_V = 3;
+const CSS_V = 35, STAGE_V = 3, REF_V = 2;
 const top = fs.readFileSync(path.join(__dirname, 'partials/top.html'), 'utf8');
 const bottom = fs.readFileSync(path.join(__dirname, 'partials/bottom.html'), 'utf8');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -50,9 +50,10 @@ function head({ title, desc, path: p, og, ld = [], preload = '', extraCss = '' }
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/styles.css?v=${CSS_V}">
 <link rel="stylesheet" href="/css/stage.css?v=${STAGE_V}">
+<link rel="stylesheet" href="/css/refine.css?v=${REF_V}">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="alternate" type="application/rss+xml" title="Autofy blog" href="/blog/feed.xml">
 ${preload}
@@ -76,7 +77,8 @@ const CHIPS = {
 const stage = (mode, variant, poster, label, chips, eager) => `<figure class="d-stage" data-stage data-mode="${mode}" data-variant="${variant}" aria-label="${esc(label)}">
   <img class="d-stage__poster" src="${poster}" width="1200" height="800" alt="3D render: ${esc(label)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
   ${chips.map((c, i) => `<span class="d-chip d-chip--${c[1] || 'a'}${i > 1 ? ' d-chip--hide-m' : ''}" data-anchor="${c[0]}"><b>${esc(c[2])}</b></span>`).join('')}
-  <figcaption class="d-stage__tag">3D model · concept data</figcaption>
+  <i class="hud hud--tl" aria-hidden="true"></i><i class="hud hud--tr" aria-hidden="true"></i><i class="hud hud--bl" aria-hidden="true"></i><i class="hud hud--br" aria-hidden="true"></i>
+  <figcaption class="d-stage__tag"><i aria-hidden="true"></i>3D model · concept data</figcaption>
 </figure>`;
 const bottomHome = bottom.replace('<script src="/js/page.js" defer></script>', '<script src="/js/main.js?v=3" defer></script>\n<script src="/js/enterprise.js?v=2" defer></script>\n<script src="/js/fx.js?v=2" defer></script>\n<script src="/js/stage.js?v=' + STAGE_V + '" defer></script>');
 const bottomPage = bottom.replace('<script src="/js/page.js" defer></script>', '<script src="/js/page.js" defer></script>\n<script src="/js/stage.js?v=' + STAGE_V + '" defer></script>');
@@ -106,10 +108,10 @@ function home() {
   const jump = S.map((s, i) => `<a href="#svc${s.n}"><span aria-hidden="true">${svg(s.icon)}</span>${SHORT[i]}</a>`).join('');
   const cards = S.map(s => `      <article class="svc reveal" id="svc${s.n}">
         <a class="svc__img" href="/solutions/${s.slug}" tabindex="-1" aria-hidden="true"><img src="/assets/3d/posters/${s.slug}.webp" width="1200" height="800" alt="" loading="lazy" decoding="async"></a>
-        <span class="svc__ic" aria-hidden="true">${svg(s.icon)}</span>
+        <span class="svc__ic" aria-hidden="true">${svg(s.icon)}</span><span class="svc__no" aria-hidden="true">${pad(s.n)}</span>
         <h3><a href="/solutions/${s.slug}">${esc(s.name)}</a></h3>
         <p>${esc(s.short)}</p>
-        <p class="svc__get"><b>You get</b> ${esc(lc(s.tech[0]))}</p>
+        <p class="svc__get"><b>Inputs</b>${esc(s.integrates.slice(0,3).join(" · "))}</p>
       </article>`).join('\n');
   const ent = ENT.map((e, i) => `      <article class="ent__card reveal" data-i="${i + 1}" style="--d:${60 * (i + 1)}ms">
         <div class="ent__top"><span class="ent__ico">${ENTI(i)}</span><span class="ent__n">${pad(i + 1)}</span></div>
@@ -131,7 +133,7 @@ function home() {
 <section class="hero" data-anim>
   <div class="container hero__grid">
     <div class="hero__text">
-      <h1>Deep-tech AI that sees, predicts and <span class="scribble">protects.<svg viewBox="0 0 260 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9c38-7 86 3 133-3 40-5 79 2 121-2"/></svg></span></h1>
+      <h1>Deep-tech AI that sees, predicts and <span class="accent">protects.</span></h1>
       <p class="hero__lede">Autofy is an AI engineering studio in Tripura, India. We build computer vision, forecasting and automation for retail businesses around the world, running on the cameras and systems they already own.</p>
       <div class="hero__actions">
         <a class="btn btn--lg" href="${CAL}" target="_blank" rel="noopener">Book a 30-minute call</a>
@@ -393,7 +395,12 @@ function solution(s, i) {
 ` + bottomPage;
 }
 
-fs.writeFileSync(path.join(ROOT, 'index.html'), home());
+const EYE = { experience: 'Track record', countries: 'Reach', services: 'Solutions', enterprise: 'Platform', integrations: 'Integration', work: 'Products', process: 'Approach', pricing: 'Commercial model', honest: 'Realistic scope', timezones: 'Delivery', faq: 'FAQ', book: 'Contact' };
+function eyebrows(html) {
+  let n = 0;
+  return html.replace(/(<section[^>]*id="(\w+)"[^>]*>[\s\S]*?)(<h2)/g, (m, a, id, h) => EYE[id] ? (n++, a + `<p class="eyebrow"><b>${String(n).padStart(2, '0')}</b> ${EYE[id]}</p>` + h) : m);
+}
+fs.writeFileSync(path.join(ROOT, 'index.html'), eyebrows(home()));
 fs.mkdirSync(path.join(ROOT, 'solutions'), { recursive: true });
 S.forEach((s, i) => fs.writeFileSync(path.join(ROOT, 'solutions', s.slug + '.html'), solution(s, i)));
 console.log('built home + ' + S.length + ' solution pages');

@@ -18,9 +18,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/styles.css?v=35">
 <link rel="stylesheet" href="/css/stage.css?v=3">
+<link rel="stylesheet" href="/css/refine.css?v=2">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="alternate" type="application/rss+xml" title="Autofy blog" href="/blog/feed.xml">
 <link rel="preload" as="image" href="/assets/3d/posters/hero.webp" fetchpriority="high">
@@ -69,7 +70,7 @@
 <section class="hero" data-anim>
   <div class="container hero__grid">
     <div class="hero__text">
-      <h1>Deep-tech AI that sees, predicts and <span class="scribble">protects.<svg viewBox="0 0 260 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9c38-7 86 3 133-3 40-5 79 2 121-2"/></svg></span></h1>
+      <h1>Deep-tech AI that sees, predicts and <span class="accent">protects.</span></h1>
       <p class="hero__lede">Autofy is an AI engineering studio in Tripura, India. We build computer vision, forecasting and automation for retail businesses around the world, running on the cameras and systems they already own.</p>
       <div class="hero__actions">
         <a class="btn btn--lg" href="https://calendly.com/autoofy/30min" target="_blank" rel="noopener">Book a 30-minute call</a>
@@ -79,7 +80,8 @@
     <div class="hero__shots hero__orb"><figure class="d-stage" data-stage data-mode="twin" data-variant="twin" aria-label="Digital twin of a store with cameras, shelves and customers">
   <img class="d-stage__poster" src="/assets/3d/posters/hero.webp" width="1200" height="800" alt="3D render: Digital twin of a store with cameras, shelves and customers" fetchpriority="high" decoding="async">
   <span class="d-chip d-chip--a" data-anchor="gap"><b>Empty shelf · Aisle 2</b></span><span class="d-chip d-chip--r" data-anchor="flag"><b>Alert · checkout</b></span><span class="d-chip d-chip--b d-chip--hide-m" data-anchor="cam"><b>Camera live</b></span><span class="d-chip d-chip--g d-chip--hide-m" data-anchor="queue"><b>Queue: 3</b></span>
-  <figcaption class="d-stage__tag">3D model · concept data</figcaption>
+  <i class="hud hud--tl" aria-hidden="true"></i><i class="hud hud--tr" aria-hidden="true"></i><i class="hud hud--bl" aria-hidden="true"></i><i class="hud hud--br" aria-hidden="true"></i>
+  <figcaption class="d-stage__tag"><i aria-hidden="true"></i>3D model · concept data</figcaption>
 </figure></div>
   </div>
 </section>
@@ -92,7 +94,7 @@
       <span class="exp__yrs" aria-hidden="true">years<small>of experience</small></span>
     </div>
     <div class="exp__txt">
-      <h2 id="expTitle">3 years of engineering software for clients around the world</h2>
+      <p class="eyebrow"><b>01</b> Track record</p><h2 id="expTitle">3 years of engineering software for clients around the world</h2>
       <p>Now focused on deep tech for retail: computer vision, forecasting and automation. The same engineering discipline goes into every pilot, from the first call to the day it runs in your stores.</p>
       <ol class="exp__track" aria-hidden="true"><li style="--i:0"><b></b><span>Y1</span></li><li style="--i:1"><b></b><span>Y2</span></li><li style="--i:2"><b></b><span>Y3</span></li></ol>
     </div>
@@ -102,7 +104,7 @@
 <!-- COUNTRIES -->
 <section class="cty reveal" id="countries" aria-labelledby="ctyTitle" data-anim>
   <div class="container">
-    <h2 id="ctyTitle">Countries we work with</h2>
+    <p class="eyebrow"><b>02</b> Reach</p><h2 id="ctyTitle">Countries we work with</h2>
     <p class="cty__lede">India, the USA, the UK, Germany, the UAE, Qatar and more. Our evening is your morning, so projects keep moving while you sleep.</p>
   </div>
   <div class="cty__rows" aria-hidden="true">
@@ -115,80 +117,80 @@
 <section class="section" id="services">
   <div class="container split">
     <header class="split__head reveal">
-      <h2>What we build</h2>
+      <p class="eyebrow"><b>03</b> Solutions</p><h2>What we build</h2>
       <p>Ten AI solutions for retail. Most clients start with the one that costs them the most and add the others later, on the same data and edge platform.</p>
     </header>
     <div class="split__body">
       <nav class="svc__jump" aria-label="Jump to a solution"><a href="#svc1"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6L12 3Zm-3 9 2.2 2.2L15.5 10"/></svg></span>Theft</a><a href="#svc2"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8 12 3.5 20.5 8v8L12 20.5 3.5 16V8ZM3.5 8 12 12.5m0 0L20.5 8M12 12.5v8"/></svg></span>Inventory</a><a href="#svc3"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16M20 4v16M4 9h16M4 15h16M7.5 6h3M13 12h4M8 18h5"/></svg></span>Shelves</a><a href="#svc4"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3.5-4 3 2.5L19 8"/></svg></span>Forecast</a><a href="#svc5"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 4-13 14-14 0 9-4 14-12 14m-2 0c2-4 5-7 9-9"/></svg></span>Expiry</a><a href="#svc6"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></span>Behaviour</a><a href="#svc7"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3m8 0h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg></span>Checkout</a><a href="#svc8"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM5.5 20a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm13 0a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM11 8.5 7 15m6-6.5 4 6.5M8 17.5h8"/></svg></span>Suppliers</a><a href="#svc9"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/></svg></span>Energy</a><a href="#svc10"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Zm0 9 8-4.5M12 12 4 7.5M12 12v9"/></svg></span>Twin</a></nav>
       <article class="svc reveal" id="svc1">
         <a class="svc__img" href="/solutions/ai-theft-loss-prevention" tabindex="-1" aria-hidden="true"><img src="/assets/3d/posters/ai-theft-loss-prevention.webp" width="1200" height="800" alt="" loading="lazy" decoding="async"></a>
-        <span class="svc__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6L12 3Zm-3 9 2.2 2.2L15.5 10"/></svg></span>
+        <span class="svc__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6L12 3Zm-3 9 2.2 2.2L15.5 10"/></svg></span><span class="svc__no" aria-hidden="true">01</span>
         <h3><a href="/solutions/ai-theft-loss-prevention">AI Theft &amp; Loss Prevention</a></h3>
         <p>Computer vision on your existing CCTV flags the moments that need a human look.</p>
-        <p class="svc__get"><b>You get</b> computer-vision analytics that run on a small GPU unit inside the store and read your existing IP cameras.</p>
+        <p class="svc__get"><b>Inputs</b>Existing IP cameras (ONVIF / RTSP) · NVR or video management system · POS exception feed</p>
       </article>
       <article class="svc reveal" id="svc2">
         <a class="svc__img" href="/solutions/ai-inventory-intelligence" tabindex="-1" aria-hidden="true"><img src="/assets/3d/posters/ai-inventory-intelligence.webp" width="1200" height="800" alt="" loading="lazy" decoding="async"></a>
-        <span class="svc__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8 12 3.5 20.5 8v8L12 20.5 3.5 16V8ZM3.5 8 12 12.5m0 0L20.5 8M12 12.5v8"/></svg></span>
+        <span class="svc__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8 12 3.5 20.5 8v8L12 20.5 3.5 16V8ZM3.5 8 12 12.5m0 0L20.5 8M12 12.5v8"/></svg></span><span class="svc__no" aria-hidden="true">02</span>
         <h3><a href="/solutions/ai-inventory-intelligence">AI Inventory Intelligence</a></h3>
         <p>Know what will run out, what is overstocked and how much to order.</p>
-        <p class="svc__get"><b>You get</b> a data pipeline that joins sales, purchase orders, receipts and stock counts from your POS, ERP and warehouse systems.</p>
+        <p class="svc__get"><b>Inputs</b>POS sales data · ERP and purchasing · Warehouse or WMS stock</p>
       </article>
       <article class="svc reveal" id="svc3">
         <a class="svc__img" href="/solutions/smart-shelf-monitoring" tabindex="-1" aria-hidden="true"><img src="/assets/3d/posters/smart-shelf-monitoring.webp" width="1200" height="800" alt="" loading="lazy" decoding="async"></a>
-        <span class="svc__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16M20 4v16M4 9h16M4 15h16M7.5 6h3M13 12h4M8 18h5"/></svg></span>
+        <span class="svc__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16M20 4v16M4 9h16M4 15h16M7.5 6h3M13 12h4M8 18h5"/></svg></span><span class="svc__no" aria-hidden="true">03</span>
         <h3><a href="/solutions/smart-shelf-monitoring">Smart Shelf Monitoring</a></h3>
         <p>Cameras spot empty or misplaced shelves and tell staff what to fix.</p>
-        <p class="svc__get"><b>You get</b> computer vision on fixed shelf cameras, or on images taken by staff phones or a trolley-mounted camera, depending on the store.</p>
+        <p class="svc__get"><b>Inputs</b>Planogram and product master data · Inventory system for restock quantities · Staff task apps, handhelds or WhatsApp</p>
       </article>
       <article class="svc reveal" id="svc4">
         <a class="svc__img" href="/solutions/ai-demand-forecasting" tabindex="-1" aria-hidden="true"><img src="/assets/3d/posters/ai-demand-forecasting.webp" width="1200" height="800" alt="" loading="lazy" decoding="async"></a>
-        <span class="svc__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3.5-4 3 2.5L19 8"/></svg></span>
+        <span class="svc__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3.5-4 3 2.5L19 8"/></svg></span><span class="svc__no" aria-hidden="true">04</span>
         <h3><a href="/solutions/ai-demand-forecasting">AI Demand Forecasting</a></h3>
         <p>Forecast demand by product and store, including seasons and promotions.</p>
-        <p class="svc__get"><b>You get</b> time-series and machine-learning forecasts per product and store, built from your own sales history.</p>
+        <p class="svc__get"><b>Inputs</b>POS sales history · ERP and purchasing · Promotion calendar</p>
       </article>
       <article class="svc reveal" id="svc5">
         <a class="svc__img" href="/solutions/ai-expiry-food-waste-management" tabindex="-1" aria-hidden="true"><img src="/assets/3d/posters/ai-expiry-food-waste-management.webp" width="1200" height="800" alt="" loading="lazy" decoding="async"></a>
-        <span class="svc__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 4-13 14-14 0 9-4 14-12 14m-2 0c2-4 5-7 9-9"/></svg></span>
+        <span class="svc__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 4-13 14-14 0 9-4 14-12 14m-2 0c2-4 5-7 9-9"/></svg></span><span class="svc__no" aria-hidden="true">05</span>
         <h3><a href="/solutions/ai-expiry-food-waste-management">AI Expiry &amp; Food Waste Management</a></h3>
         <p>Find products nearing expiry and suggest the right discount at the right time.</p>
-        <p class="svc__get"><b>You get</b> batch and expiry tracking from goods receipt, using barcodes, scanned labels or shelf images where batch data is missing.</p>
+        <p class="svc__get"><b>Inputs</b>Goods receipt and batch data · POS for markdown pricing and sales · Electronic shelf labels where installed</p>
       </article>
       <article class="svc reveal" id="svc6">
         <a class="svc__img" href="/solutions/ai-customer-behaviour-analytics" tabindex="-1" aria-hidden="true"><img src="/assets/3d/posters/ai-customer-behaviour-analytics.webp" width="1200" height="800" alt="" loading="lazy" decoding="async"></a>
-        <span class="svc__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></span>
+        <span class="svc__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></span><span class="svc__no" aria-hidden="true">06</span>
         <h3><a href="/solutions/ai-customer-behaviour-analytics">AI Customer Behaviour Analytics</a></h3>
         <p>Understand store traffic and section performance with aggregated, anonymous data.</p>
-        <p class="svc__get"><b>You get</b> anonymous people counting and movement analysis from ceiling or existing cameras.</p>
+        <p class="svc__get"><b>Inputs</b>Existing or ceiling cameras · POS sales by section · Staff rosters</p>
       </article>
       <article class="svc reveal" id="svc7">
         <a class="svc__img" href="/solutions/intelligent-checkout-automation" tabindex="-1" aria-hidden="true"><img src="/assets/3d/posters/intelligent-checkout-automation.webp" width="1200" height="800" alt="" loading="lazy" decoding="async"></a>
-        <span class="svc__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3m8 0h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg></span>
+        <span class="svc__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3m8 0h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg></span><span class="svc__no" aria-hidden="true">07</span>
         <h3><a href="/solutions/intelligent-checkout-automation">Intelligent Checkout Automation</a></h3>
         <p>Recognise products at the till and flag billing mismatches in real time.</p>
-        <p class="svc__get"><b>You get</b> a camera above the checkout lane that recognises products and loose produce, trained on your range.</p>
+        <p class="svc__get"><b>Inputs</b>POS software and self-checkout vendors · Product master and barcode data · Overhead cameras</p>
       </article>
       <article class="svc reveal" id="svc8">
         <a class="svc__img" href="/solutions/ai-supplier-procurement-intelligence" tabindex="-1" aria-hidden="true"><img src="/assets/3d/posters/ai-supplier-procurement-intelligence.webp" width="1200" height="800" alt="" loading="lazy" decoding="async"></a>
-        <span class="svc__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM5.5 20a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm13 0a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM11 8.5 7 15m6-6.5 4 6.5M8 17.5h8"/></svg></span>
+        <span class="svc__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM5.5 20a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm13 0a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM11 8.5 7 15m6-6.5 4 6.5M8 17.5h8"/></svg></span><span class="svc__no" aria-hidden="true">08</span>
         <h3><a href="/solutions/ai-supplier-procurement-intelligence">AI Supplier &amp; Procurement Intelligence</a></h3>
         <p>Score suppliers, predict delays and improve purchasing decisions.</p>
-        <p class="svc__get"><b>You get</b> supplier scorecards from your own data: on-time and in-full delivery, price changes, quality rejects and lead-time variability.</p>
+        <p class="svc__get"><b>Inputs</b>ERP purchasing and accounts payable · Goods receipt data · Supplier portals or spreadsheets</p>
       </article>
       <article class="svc reveal" id="svc9">
         <a class="svc__img" href="/solutions/ai-energy-optimisation" tabindex="-1" aria-hidden="true"><img src="/assets/3d/posters/ai-energy-optimisation.webp" width="1200" height="800" alt="" loading="lazy" decoding="async"></a>
-        <span class="svc__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/></svg></span>
+        <span class="svc__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/></svg></span><span class="svc__no" aria-hidden="true">09</span>
         <h3><a href="/solutions/ai-energy-optimisation">AI Energy Optimisation</a></h3>
         <p>Monitor power use, tune refrigeration and cooling, and catch unusual consumption.</p>
-        <p class="svc__get"><b>You get</b> energy meters and temperature sensors, or your existing building management system, feeding one data platform.</p>
+        <p class="svc__get"><b>Inputs</b>Building management or SCADA systems · Smart meters (Modbus, MQTT) · Refrigeration controllers</p>
       </article>
       <article class="svc reveal" id="svc10">
         <a class="svc__img" href="/solutions/supermarket-digital-twin" tabindex="-1" aria-hidden="true"><img src="/assets/3d/posters/supermarket-digital-twin.webp" width="1200" height="800" alt="" loading="lazy" decoding="async"></a>
-        <span class="svc__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Zm0 9 8-4.5M12 12 4 7.5M12 12v9"/></svg></span>
+        <span class="svc__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Zm0 9 8-4.5M12 12 4 7.5M12 12v9"/></svg></span><span class="svc__no" aria-hidden="true">10</span>
         <h3><a href="/solutions/supermarket-digital-twin">Supermarket Digital Twin</a></h3>
         <p>A live virtual model of your store to test decisions before you make them.</p>
-        <p class="svc__get"><b>You get</b> a 3D model of the store (layout, shelves, checkouts, cameras, cold rooms) tied to live operational data.</p>
+        <p class="svc__get"><b>Inputs</b>Data from the other Autofy modules · Floor plans and CAD · POS and inventory data</p>
       </article>
     </div>
   </div>
@@ -198,7 +200,7 @@
 <section class="section section--dark" id="enterprise">
   <div class="container">
     <header class="ent__head reveal">
-      <h2>One platform behind every solution</h2>
+      <p class="eyebrow"><b>04</b> Platform</p><h2>One platform behind every solution</h2>
       <p>Data comes from the systems you already run. Video is analysed on a unit in the store. Results reach your people as alerts, tasks and dashboards. Seven building blocks, and they fit together.</p>
     </header>
     <ol class="ent__flow reveal" aria-label="How the seven building blocks connect">
@@ -263,7 +265,7 @@
 <section class="section" id="integrations">
   <div class="container split">
     <header class="split__head reveal">
-      <h2>Fits around your systems</h2>
+      <p class="eyebrow"><b>05</b> Integration</p><h2>Fits around your systems</h2>
       <p>We are vendor-neutral. The right integration path depends on the systems in each store, and we confirm it during discovery before we give you a timeline.</p>
     </header>
     <ul class="incl split__body reveal">
@@ -281,7 +283,7 @@
 <section class="section section--grey" id="work">
   <div class="container">
     <header class="work__head reveal">
-      <h2>Software we build and run ourselves</h2>
+      <p class="eyebrow"><b>06</b> Products</p><h2>Software we build and run ourselves</h2>
       <p>We operate our own live products, so we design for monitoring, updates and support, not only for the demo.</p>
     </header>
     <div class="work__grid">
@@ -309,7 +311,7 @@
 <section class="section" id="process">
   <div class="container split">
     <header class="split__head reveal">
-      <h2>How a pilot goes</h2>
+      <p class="eyebrow"><b>07</b> Approach</p><h2>How a pilot goes</h2>
       <p>No long proposals and no jargon. Timelines are indicative and depend on data access, camera readiness and POS integration.</p>
     </header>
     <ol class="steps split__body">
@@ -325,7 +327,7 @@
 <section class="section section--grey" id="pricing">
   <div class="container split">
     <header class="split__head reveal">
-      <h2>How we work with you</h2>
+      <p class="eyebrow"><b>08</b> Commercial model</p><h2>How we work with you</h2>
       <p>Pricing depends on the number of stores, cameras, lanes and modules. We quote after discovery, so the numbers match your actual estate.</p>
     </header>
     <ul class="incl split__body reveal">
@@ -341,7 +343,7 @@
 <section class="section" id="honest">
   <div class="container split">
     <header class="split__head reveal">
-      <h2>What AI can realistically do</h2>
+      <p class="eyebrow"><b>09</b> Realistic scope</p><h2>What AI can realistically do</h2>
       <p>Everything here uses established techniques: computer vision, forecasting and optimisation. We tell you what to expect before you buy.</p>
     </header>
     <ul class="incl split__body reveal">
@@ -357,7 +359,7 @@
 <section class="section section--grey" id="timezones">
   <div class="container split">
     <header class="split__head reveal">
-      <h2>Working across time zones</h2>
+      <p class="eyebrow"><b>10</b> Delivery</p><h2>Working across time zones</h2>
       <p>Tripura is 10½ hours ahead of New York in winter and 13½ ahead of California. In practice, our evening is your morning. We take calls at your 7 AM to noon, and your updates are waiting when you wake up.</p>
     </header>
     <div class="split__body reveal">
@@ -377,7 +379,7 @@
 <section class="section" id="faq">
   <div class="container split">
     <header class="split__head reveal">
-      <h2>Questions people ask</h2>
+      <p class="eyebrow"><b>11</b> FAQ</p><h2>Questions people ask</h2>
     </header>
     <div class="split__body faq">
       <details class="reveal"><summary>Do we need to buy new cameras?</summary><p>Usually not. Most modern IP cameras can be read by our software. In discovery we check resolution, angle and lighting at each location, and we tell you plainly if a few cameras need to be moved or upgraded.</p></details>
@@ -397,7 +399,7 @@
 <section class="section section--dark" id="book">
   <div class="container">
     <header class="book__head reveal">
-      <h2>Book a free 30-minute call</h2>
+      <p class="eyebrow"><b>12</b> Contact</p><h2>Book a free 30-minute call</h2>
       <p>Tell us about your stores and systems. We’ll come prepared with which solution is worth piloting first, a rough timeline and what we would need from you. Choose any time that works for you.</p>
     </header>
     <div class="cal reveal" id="calFrame">
