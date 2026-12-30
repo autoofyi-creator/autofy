@@ -249,3 +249,12 @@ h3{font-weight:600}
 #services .svc__no{font:500 11.5px/1 var(--mono);letter-spacing:.12em;color:var(--blue)}
 #services .svc{background:none}
 @media(min-width:900px){#services .svc .svc__get{border-left:1px solid var(--hair)}}
+
+/* robustness: no sticky headings anywhere on these pages; hard-reset the list rows even if an older stylesheet is cached */
+.split__head,.sp>h2{position:static!important;top:auto!important}
+@media(min-width:900px){
+  #services .svc:last-of-type,#services .svc:last-of-type:hover{grid-column:auto!important;grid-template-columns:56px minmax(0,1.1fr) minmax(0,1fr)!important;align-items:start!important}
+  #services .svc:last-of-type>*{grid-column:revert-layer}
+}
+#process .split{display:block}
+#process .split__head{margin-bottom:36px;max-width:40em}
