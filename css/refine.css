@@ -258,3 +258,16 @@ h3{font-weight:600}
 }
 #process .split{display:block}
 #process .split__head{margin-bottom:36px;max-width:40em}
+
+/* ===== mobile polish ===== */
+@media(max-width:759px){
+  #services .svc__jump{display:none}
+  #services .svc,#services .svc:last-of-type{grid-template-rows:none!important;grid-auto-rows:auto;align-content:start;padding:22px 0!important}
+  #services .svc h3,#services .svc>h3{min-height:0!important;margin:0!important;display:block}
+  #services .svc>p:not(.svc__get){margin:2px 0 0!important}
+  #services .split__head{margin-bottom:28px}
+  .foot--pages nav[aria-label="More solutions"]{margin-top:-30px}
+  .section{padding:60px 0}
+  .plain{padding:40px 0 48px}
+  .hero__text .btn,.cta__btns .btn{min-height:52px}
+}

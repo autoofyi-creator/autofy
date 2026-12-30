@@ -6,7 +6,7 @@ const ROOT = path.join(__dirname, '..');
 const S = require('../content/solutions.js');
 const SITE = 'https://www.autofyy.online';
 const CAL = 'https://calendly.com/autoofy/30min';
-const CSS_V = 35, STAGE_V = 4, REF_V = 12;
+const CSS_V = 35, STAGE_V = 4, REF_V = 13;
 const top = fs.readFileSync(path.join(__dirname, 'partials/top.html'), 'utf8');
 const bottom = fs.readFileSync(path.join(__dirname, 'partials/bottom.html'), 'utf8');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
