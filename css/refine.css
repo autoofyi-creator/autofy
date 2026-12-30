@@ -261,3 +261,21 @@ h3{font-weight:600}
 .xreal{border:1px solid var(--hair);border-left:3px solid var(--blue);border-radius:var(--r);padding:26px 28px;background:#fff}
 .xreal .eyebrow{margin-bottom:12px}.xreal p:last-child{font-size:17px;line-height:1.6;color:#27272a;max-width:52em}
 .xs .related{margin-top:8px}
+
+/* ===== fixes: solutions heading overlap, CTA + footer ===== */
+#services .split__head{position:static!important;top:auto;margin-bottom:36px}
+.cta{padding:72px 0 80px}
+.cta h2{font-size:clamp(1.7rem,3.4vw + .8rem,2.8rem);max-width:20em}
+.cta p{font-size:17px;color:#a1a1aa}
+.foot{background:#050507;padding:0 0 calc(110px + env(safe-area-inset-bottom));border-top:1px solid #1f1f24;color:#8f8f98}
+@media(min-width:760px){.foot{padding-bottom:28px}}
+.foot--pages .foot__cols{padding:56px 0 40px;gap:36px 32px}
+.foot__h{font:500 11px/1 var(--mono);letter-spacing:.14em;color:#6f6f78;margin-bottom:14px}
+.foot--pages .foot__cols a,.foot--pages .foot__cols span{font-size:14.5px;line-height:1.4;padding:6px 0;color:#c9c9d0}
+.foot--pages .foot__cols a:hover{color:#fff}
+.foot__tag{font-size:14.5px;line-height:1.55;color:#8f8f98;max-width:20em}
+.foot--pages .foot__small{margin:0;padding:22px 0 0;border-top:1px solid #1f1f24;font:400 12px var(--mono);letter-spacing:.03em;color:#6f6f78}
+.foot--pages nav[aria-label="More solutions"] .foot__h{visibility:hidden}
+@media(min-width:760px) and (max-width:1039px){.foot--pages .foot__cols{grid-template-columns:1fr 1fr}.foot--pages nav[aria-label="More solutions"] .foot__h{display:none}}
+@media(min-width:1040px){.foot--pages .foot__cols{grid-template-columns:1.25fr 1.35fr 1.35fr .8fr 1.25fr}}
+@media(max-width:1039px){.foot--pages nav[aria-label="More solutions"] .foot__h{display:none}}
