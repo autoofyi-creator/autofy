@@ -6,7 +6,7 @@ const ROOT = path.join(__dirname, '..');
 const S = require('../content/solutions.js');
 const SITE = 'https://www.autofyy.online';
 const CAL = 'https://calendly.com/autoofy/30min';
-const CSS_V = 35, STAGE_V = 3, REF_V = 9;
+const CSS_V = 35, STAGE_V = 3, REF_V = 11;
 const top = fs.readFileSync(path.join(__dirname, 'partials/top.html'), 'utf8');
 const bottom = fs.readFileSync(path.join(__dirname, 'partials/bottom.html'), 'utf8');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -134,7 +134,7 @@ function home() {
   <div class="container hero__grid">
     <div class="hero__text">
       <h1>Deep-tech AI that sees, predicts and <span class="accent">protects.</span></h1>
-      <p class="hero__lede">Autofy is an AI engineering studio in Tripura, India. We build computer vision, forecasting and automation for retail businesses around the world, running on the cameras and systems they already own.</p>
+      <p class="hero__lede">Autofy is an AI engineering studio in Tripura, India. We turn the cameras and sales data a store already has into clear alerts and forecasts, so teams know what to fix, what to order and what to protect.</p>
       <div class="hero__actions">
         <a class="btn btn--lg" href="${CAL}" target="_blank" rel="noopener">Book a 30-minute call</a>
         <a class="link" href="#services">See the 10 solutions <span aria-hidden="true">↓</span></a>
@@ -143,6 +143,15 @@ function home() {
     <div class="hero__shots hero__orb">${stage('twin', 'twin', '/assets/3d/posters/hero.webp', 'Digital twin of a store with cameras, shelves and customers', CHIPS['supermarket-digital-twin'], true)}</div>
   </div>
 </section>
+
+<section class="plain" aria-label="What Autofy does in plain words"><div class="container">
+  <p class="eyebrow"><b>00</b> In plain words</p>
+  <ol class="plain__row">
+    <li><i>01</i><h3>Connect</h3><p>We plug into what you already run: CCTV cameras, the POS, ERP and stock systems. No rip and replace.</p></li>
+    <li><i>02</i><h3>Analyse</h3><p>Computer vision and forecasting models find lost stock, empty shelves, expiring goods and slow queues.</p></li>
+    <li><i>03</i><h3>Act</h3><p>Staff get a short alert or task on their phone or WhatsApp, with the evidence, and decide what to do.</p></li>
+  </ol>
+</div></section>
 
 <!-- EXPERIENCE -->
 <section class="exp reveal" id="experience" aria-labelledby="expTitle" data-anim>
