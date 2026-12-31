@@ -6,7 +6,7 @@ const ROOT = path.join(__dirname, '..');
 const S = require('../content/solutions.js');
 const SITE = 'https://www.autofyy.online';
 const CAL = 'https://calendly.com/autoofy/30min';
-const CSS_V = 35, STAGE_V = 4, REF_V = 13;
+const CSS_V = 35, STAGE_V = 4, REF_V = 14;
 const top = fs.readFileSync(path.join(__dirname, 'partials/top.html'), 'utf8');
 const bottom = fs.readFileSync(path.join(__dirname, 'partials/bottom.html'), 'utf8');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -80,7 +80,7 @@ const stage = (mode, variant, poster, label, chips, eager) => `<figure class="d-
   <i class="hud hud--tl" aria-hidden="true"></i><i class="hud hud--tr" aria-hidden="true"></i><i class="hud hud--bl" aria-hidden="true"></i><i class="hud hud--br" aria-hidden="true"></i>
   <figcaption class="d-stage__tag"><i aria-hidden="true"></i>3D model · concept data</figcaption>
 </figure>`;
-const bottomHome = bottom.replace('<script src="/js/page.js" defer></script>', '<script src="/js/main.js?v=3" defer></script>\n<script src="/js/enterprise.js?v=2" defer></script>\n<script src="/js/fx.js?v=2" defer></script>\n<script src="/js/stage.js?v=' + STAGE_V + '" defer></script>');
+const bottomHome = bottom.replace('<script src="/js/page.js" defer></script>', '<script src="/js/main.js?v=3" defer></script>\n<script src="/js/enterprise.js?v=2" defer></script>\n<script src="/js/fx.js?v=2" defer></script>\n<script src="/js/ads.js?v=2" defer></script>\n<script src="/js/stage.js?v=' + STAGE_V + '" defer></script>');
 const bottomPage = bottom.replace('<script src="/js/page.js" defer></script>', '<script src="/js/page.js" defer></script>\n<script src="/js/stage.js?v=' + STAGE_V + '" defer></script>');
 
 const FAQ = [
@@ -297,6 +297,39 @@ ${ent}
   </div>
 </section>
 
+<!-- AI VIDEO PROMO -->
+<section class="section" id="ads">
+  <div class="container">
+    <header class="ads__head reveal">
+      <h2>Product promos, made with AI video</h2>
+      <p>Short ads for social and web, produced without a film crew. Watch the sample, then see how a promo goes from brief to delivery.</p>
+    </header>
+    <div class="adx">
+      <figure class="adx__fig reveal">
+        <div class="ads__frame" id="adsFrame">
+          <video id="adsVideo" preload="none" playsinline poster="/assets/video/sample-ai-ad.webp" aria-label="Sample AI-generated fashion and jewellery ad">
+            <source src="/assets/video/sample-ai-ad.mp4" type="video/mp4">
+          </video>
+          <button class="ads__play" id="adsPlay" type="button" aria-label="Play the sample ad">
+            <span class="ads__ring"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+            <span class="ads__lbl">Play sample promo <small>0:23 · sound on</small></span>
+          </button>
+          <span class="ads__tag">AI-generated sample</span>
+        </div>
+        <figcaption><i>Fig. 1</i> Fashion and jewellery concept made with AI video tools. A sample of style, not a client campaign.</figcaption>
+      </figure>
+      <ol class="adx__flow reveal" aria-label="How a promo is made">
+        <li><i>01</i><div><h3>Brief</h3><p>Product, audience, platform and the one message the promo must land.</p></div></li>
+        <li><i>02</i><div><h3>Concept and script</h3><p>A short storyboard and script for you to approve before anything is generated.</p></div></li>
+        <li><i>03</i><div><h3>AI generation</h3><p>Scenes created with AI video tools, then picked and refined by a human editor.</p></div></li>
+        <li><i>04</i><div><h3>Edit and sound</h3><p>Cuts, colour, music, captions and your logo and end card.</p></div></li>
+        <li><i>05</i><div><h3>Delivery</h3><p>Exported for each place it will run.</p><p class="adx__fmt"><span>9:16 Reels, Shorts</span><span>1:1 Feed</span><span>16:9 Web</span></p></div></li>
+      </ol>
+    </div>
+    <p class="ads__cta reveal"><a class="btn btn--lg" href="https://calendly.com/autoofy/30min" target="_blank" rel="noopener">Plan a promo for your brand</a></p>
+  </div>
+</section>
+
 <!-- PROCESS -->
 <section class="section" id="process">
   <div class="container split">
@@ -458,7 +491,7 @@ function solution(s, i) {
 ` + bottomPage;
 }
 
-const EYE = { experience: 'Track record', countries: 'Reach', services: 'Solutions', enterprise: 'Platform', integrations: 'Integration', work: 'Products', process: 'Approach', pricing: 'Commercial model', honest: 'Realistic scope', timezones: 'Delivery', faq: 'FAQ', book: 'Contact' };
+const EYE = { experience: 'Track record', countries: 'Reach', services: 'Solutions', enterprise: 'Platform', integrations: 'Integration', work: 'Products', ads: 'Video promos', process: 'Approach', pricing: 'Commercial model', honest: 'Realistic scope', timezones: 'Delivery', faq: 'FAQ', book: 'Contact' };
 function eyebrows(html) {
   let n = 0;
   return html.replace(/(<section[^>]*id="(\w+)"[^>]*>[\s\S]*?)(<h2)/g, (m, a, id, h) => EYE[id] ? (n++, a + `<p class="eyebrow"><b>${String(n).padStart(2, '0')}</b> ${EYE[id]}</p>` + h) : m);
